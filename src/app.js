@@ -1,10 +1,10 @@
-import { lookup, compare, esc } from "./tools.js";
+import { lookup, compare, esc } from "./tools.js?v=2";
 const $ = (s) => document.querySelector(s);
 const view = $("#view"),
   select = $("#role"),
   search = $("#find");
 const read = async (id) => {
-  const r = await fetch("./data/" + id + ".json");
+  const r = await fetch("./data/" + id + ".json?v=2");
   if (!r.ok) throw Error(id);
   return r.json();
 };
