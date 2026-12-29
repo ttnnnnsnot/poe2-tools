@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="zh-Hant">
+  <meta charset="utf-8" /><meta
+    name="viewport"
+    content="width=device-width,initial-scale=1"
+  /><title>POE2 Tools｜流亡手冊</title
+  ><link rel="stylesheet" href="src/style.css" />
+  <body>
+    <header>
+      <div>
+        <strong>POE2 <em>TOOLS</em></strong
+        ><span>流亡手冊</span
+        ><input
+          type="search"
+          id="find"
+          placeholder="搜尋職業攻略與底材　 /"
+          aria-label="搜尋全部攻略"
+        />
+      </div>
+    </header>
+    <div class="layout">
+      <aside>
+        <label>目前職業<select id="role"></select></label>
+        <div id="stats"></div>
+        <nav aria-label="攻略分頁"></nav>
+        <details>
+          <summary>進度備份</summary>
+          <p>只儲存在此瀏覽器。匯入會取代現有進度。</p>
+          <button id="save">匯出</button> <button id="load">匯入</button
+          ><input type="file" id="upload" hidden accept=".json" />
+        </details>
+      </aside>
+      <main>
+        <article id="view">正在載入攻略…</article>
+        <footer>
+          POE2 1.0 系列　 /　非官方工具，與 Grinding Gear Games
+          無關。版本變動請以遊戲內說明為準。
+        </footer>
+      </main>
+    </div>
+    <script type="module" src="src/app.js"></script>
+  </body>
+</html>

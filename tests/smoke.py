@@ -1,0 +1,54 @@
+from playwright.sync_api import sync_playwright
+from http.server import SimpleHTTPRequestHandler,ThreadingHTTPServer
+from threading import Thread
+from pathlib import Path
+import os
+os.chdir(Path(__file__).resolve().parents[1])
+class Quiet(SimpleHTTPRequestHandler):
+ def log_message(self,*args):pass
+server=ThreadingHTTPServer(('127.0.0.1',0),Quiet)
+Thread(target=server.serve_forever,daemon=True).start()
+with sync_playwright() as pw:
+ b=pw.chromium.launch(executable_path=os.getenv('CHROMIUM','/usr/bin/chromium'),args=['--no-sandbox'])
+ for width in [1280,375]:
+  p=b.new_page(viewport={'width':width,'height':820})
+  p.set_default_timeout(2500)
+  errors=[]
+  p.on('pageerror',lambda e:errors.append(str(e)))
+  p.goto(f'http://127.0.0.1:{server.server_port}/')
+  p.wait_for_selector('nav button')
+  def go(tab):p.locator(f'nav [data-tab="{tab}"]').click()
+  for role in ('merc','mage','shadow'):
+   p.select_option('#role',role)
+   for x in p.locator('nav button').all():
+    x.click()
+    assert p.locator('#view').inner_text().strip()
+    assert p.evaluate('document.documentElement.scrollWidth<=innerWidth'),(role,x.inner_text())
+  p.locator('#stats input').first.fill('15');p.keyboard.press('Tab')
+  go('天賦');assert p.locator('progress').get_attribute('max')=='27'
+  p.locator('input[type=checkbox]').first.check()
+  go('輿圖');assert p.locator('input[type=checkbox]').count()==75
+  p.reload();go('天賦');assert p.locator('input[type=checkbox]').first.is_checked()
+  assert p.locator('#stats input').first.input_value()=='15'
+  go('職業特性');assert '弱點' in p.inner_text('#view')
+  p.click('summary')
+  with p.expect_download() as download:
+   p.click('#save')
+  backup=download.value.path()
+  go('天賦');p.locator('input[type=checkbox]').first.uncheck()
+  p.once('dialog',lambda dialog: dialog.accept())
+  p.set_input_files('#upload',str(backup))
+  p.wait_for_selector('.hero')
+  go('天賦');assert p.locator('input[type=checkbox]').first.is_checked()
+  go('武器比較');p.click('#example')
+  assert '47.29' in p.inner_text('#result') and '27.12' in p.inner_text('#result')
+  p.fill('#find','幻影曲刃');p.locator('.hit').first.click();p.fill('#il','82')
+  assert '金框' in p.inner_text('#rows') and '紫底' in p.inner_text('#rows')
+  p.fill('#find','冰牆');p.locator('.hit[data-who=mage]').first.click();assert p.input_value('#role')=='mage'
+  p.fill('#find','億萬年的汙染')
+  p.locator('.hit[data-tab=輿圖]').first.click()
+  assert p.locator('tr.focus').count()
+  assert not errors,errors
+  print('OK',width)
+ b.close()
+server.shutdown()

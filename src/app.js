@@ -1,0 +1,487 @@
+import { lookup, compare, esc } from "./tools.js";
+const $ = (s) => document.querySelector(s);
+const view = $("#view"),
+  select = $("#role"),
+  search = $("#find");
+const read = async (id) => {
+  const r = await fetch("./data/" + id + ".json");
+  if (!r.ok) throw Error(id);
+  return r.json();
+};
+const key = "poe2-tools.v1";
+function restore(raw) {
+  const x = JSON.parse(raw);
+  if (
+    x?.version !== 1 ||
+    !x.stats ||
+    typeof x.stats !== "object" ||
+    Array.isArray(x.stats) ||
+    !Array.isArray(x.done) ||
+    !x.done.every((i) => typeof i === "string")
+  )
+    throw Error();
+  return x;
+}
+let state = { version: 1, stats: {}, done: [] };
+try {
+  state = restore(localStorage.getItem(key));
+} catch {}
+const persist = () => {
+  try {
+    localStorage.setItem(key, JSON.stringify(state));
+  } catch {
+    $("footer").textContent = "無法寫入瀏覽器，請匯出備份。";
+  }
+};
+async function app() {
+  const [catalog, bases, atlas] = await Promise.all(
+    ["classes", "bases", "atlas"].map(read),
+  );
+  const ids = Object.keys(catalog);
+  const guides = Object.fromEntries(
+    await Promise.all(ids.map(async (id) => [id, await read(id)])),
+  );
+  let id = ids.includes(state.id) ? state.id : ids[0],
+    tab = "職業特性";
+  const order = [
+    "職業特性",
+    "練等",
+    "裝備",
+    "天賦",
+    "章節大點",
+    "昇華",
+    "技能",
+    "精魂",
+    "實戰",
+    "終局",
+    "武器組",
+    "排查",
+    "輿圖",
+    "底材查詢",
+    "武器比較",
+    "篩選器",
+  ];
+  function pages(i) {
+    const c = catalog[i];
+    return {
+      職業特性: [{ p: c.desc }, ...c.facts.map(([sub, p]) => ({ sub, p }))],
+      ...guides[i],
+      輿圖: atlas,
+      武器比較: [],
+      ...(i === "shadow" ? { 底材查詢: [] } : {}),
+      ...(i === "mage"
+        ? {}
+        : {
+            篩選器: [
+              { h: i === "shadow" ? "暗影 V5" : "傭兵 V4" },
+              {
+                p:
+                  i === "shadow"
+                    ? "白、藍、黃裝保留雙匕首流派需要的底材。防具排除護甲與混合護甲，陷阱只保留至區域等級 5。法杖隱藏，毛氈便帽保留。"
+                    : "金框十字弓、青框護甲閃避裝、藍框飾品。使用暗影角色時記得切換。",
+              },
+              {
+                note: "規則對照用。此版本未附 NeverSink 完整檔案，請沿用現有篩選器。",
+              },
+            ],
+          }),
+    };
+  }
+  select.innerHTML = ids
+    .map(
+      (i) =>
+        '<option value="' +
+        i +
+        '">' +
+        catalog[i].name +
+        " · " +
+        catalog[i].asc +
+        "</option>",
+    )
+    .join("");
+  select.onchange = () => go(select.value, "職業特性");
+  const ranges = [
+    ["等級", 1, 100],
+    ["精魂", 0, 999],
+    ["昇華", 0, 8],
+  ];
+  function go(i, t, at, query) {
+    id = i;
+    tab = t;
+    state.id = id;
+    persist();
+    select.value = id;
+    search.value = "";
+    const c = catalog[id],
+      book = pages(id);
+    const stats = ranges.map(([, lo, hi], j) => {
+      const n = state.stats[id]?.[j];
+      return Number.isInteger(n) && n >= lo && n <= hi ? n : lo;
+    });
+    $("#stats").innerHTML = ranges
+      .map(
+        ([name, lo, hi], j) =>
+          "<label>" +
+          name +
+          '<input type="number" min="' +
+          lo +
+          '" max="' +
+          hi +
+          '" value="' +
+          stats[j] +
+          '"></label>',
+      )
+      .join("");
+    document.querySelectorAll("#stats input").forEach(
+      (e, j) =>
+        (e.onchange = () => {
+          stats[j] = Math.max(+e.min, Math.min(+e.max, Math.floor(+e.value)));
+          e.value = stats[j];
+          state.stats[id] = stats;
+          persist();
+          if (!search.value && !["武器比較", "底材查詢"].includes(t)) draw();
+        }),
+    );
+    const tabs = order.filter((x) => book[x]);
+    $("nav").innerHTML = tabs
+      .map(
+        (x, j) =>
+          '<button class="' +
+          (x === t ? "active" : "") +
+          '" data-tab="' +
+          x +
+          '"><span>' +
+          String(j + 1).padStart(2, "0") +
+          "</span>" +
+          x +
+          "</button>",
+      )
+      .join("");
+    $("nav").scrollLeft =
+      $("nav .active").offsetLeft - $("nav").offsetLeft - 20;
+    function draw() {
+      const [level, sp, asc] = stats;
+      const stage = c.steps.filter(([n]) => n <= level).at(-1),
+        next = c.steps.find(([n]) => n > level);
+      const label =
+        '<div class="eyebrow">' +
+        (t === "輿圖"
+          ? "共用資料　/　1.0.1"
+          : c.name + "　/　" + c.build + "　·　Lv. " + level) +
+        "</div>";
+      if (t === "職業特性") {
+        const nextTalent = book["天賦"]
+          ?.filter((b) => b.track)
+          .flatMap((b) => b.table.slice(1))
+          .find((r) => !state.done.includes(id + "天賦--" + r[0]));
+        const talentHint = nextTalent
+          ? "<p>下一段天賦　" +
+            esc(nextTalent[0]) +
+            " 點 · " +
+            esc(nextTalent[3].split(" · ")[0]) +
+            '　<button class="chip" data-tab="天賦">查路線</button></p>'
+          : "";
+
+        const spirit =
+          level < 10 || sp < 30
+            ? "先取得第一顆 4 階精魂寶石"
+            : level < 26 || sp < 60
+              ? "裂碎刺刃"
+              : sp < 90
+                ? "幽冥血契"
+                : level >= 58 && sp >= 150
+                  ? "幽冥血契＋裂碎刺刃＋Cloak of Darkness"
+                  : "幽冥血契＋裂碎刺刃";
+        view.innerHTML =
+          '<div class="hero">' +
+          label +
+          "<h1>" +
+          c.build +
+          "</h1><p>" +
+          c.desc +
+          '</p></div><section class="panel"><div class="eyebrow">目前進度　 /　' +
+          stage[0] +
+          " 級起</div><h3>" +
+          stage[1] +
+          "</h3>" +
+          talentHint +
+          (id === "shadow"
+            ? "<p>精魂建議　" +
+              spirit +
+              '　<button class="chip" data-tab="精魂">看配置</button></p>'
+            : "") +
+          (next
+            ? "<small>下一步　" + next[0] + " 級 · " + next[1] + "</small>"
+            : "") +
+          '</section><div class="grid">' +
+          c.facts
+            .map(
+              ([h, p]) =>
+                '<section class="panel"><h3>' + h + "</h3>" + p + "</section>",
+            )
+            .join("") +
+          '</div><h2>常用分頁</h2><div class="row">' +
+          tabs
+            .filter((x) =>
+              [
+                "練等",
+                "裝備",
+                "天賦",
+                "技能",
+                "武器比較",
+                "底材查詢",
+                "輿圖",
+              ].includes(x),
+            )
+            .map((x) => '<button data-tab="' + x + '">' + x + " →</button>")
+            .join("") +
+          "</div>";
+        return;
+      }
+      view.innerHTML =
+        label + "<h1>" + t + '</h1><section id="info"></section>';
+      const el = $("#info");
+      if (t === "底材查詢") return lookup(el, bases, query);
+      if (t === "武器比較") return compare(el);
+      const track = t === "輿圖" ? "atlas" : id + t;
+      const blocks = book[t];
+      el.innerHTML =
+        '<div class="row">' +
+        blocks
+          .map((x, k) =>
+            x.h && blocks.filter((y) => y.h).length > 1
+              ? '<button class="chip" data-jump="' +
+                k +
+                '">' +
+                esc(x.h.split("｜")[0]) +
+                "</button>"
+              : "",
+          )
+          .join("") +
+        '</div><div id="progress"></div>' +
+        blocks
+          .map((x, k) => {
+            const tag = x.h ? "h2" : x.sub ? "h3" : "p";
+            if (x.link)
+              return (
+                '<a class="link" id="b' +
+                k +
+                '" target="_blank" rel="noopener" href="' +
+                esc(x.link[1]) +
+                '">' +
+                esc(x.link[0]) +
+                " ↗</a>"
+              );
+            if (!x.table)
+              return (
+                "<" +
+                tag +
+                ' id="b' +
+                k +
+                '" class="' +
+                (x.note ? "note" : "") +
+                '">' +
+                esc(x[tag] || x.note) +
+                "</" +
+                tag +
+                ">"
+              );
+            const [head, ...body] = x.table;
+            const current =
+              head[0] === "總精魂"
+                ? Math.min(
+                    sp,
+                    level < 10 ? 0 : level < 26 ? 30 : level < 58 ? 130 : 999,
+                  )
+                : head[0] === "累計"
+                  ? asc
+                  : head[0] === "需求等級" || head[0] === "角色等級"
+                    ? level
+                    : -1;
+            const target = body.findLastIndex((r) => parseInt(r[0]) <= current);
+            return (
+              '<div class="scroll" id="b' +
+              k +
+              '"><table><thead><tr>' +
+              head.map((h) => "<th>" + esc(h) + "</th>").join("") +
+              "</tr></thead><tbody>" +
+              body
+                .map((r, j) => {
+                  const token =
+                    track +
+                    "-" +
+                    (t === "武器組"
+                      ? k === blocks.findIndex((x) => x.track)
+                        ? "I"
+                        : "II"
+                      : "") +
+                    "-" +
+                    r[0];
+                  const check = x.track
+                    ? '<input aria-label="完成 ' +
+                      esc(r[0]) +
+                      '" type="checkbox" value="' +
+                      token +
+                      '" ' +
+                      (state.done.includes(token) ? "checked" : "") +
+                      ">"
+                    : "";
+                  return (
+                    '<tr class="' +
+                    (j === target ? "focus" : "") +
+                    '">' +
+                    r
+                      .map(
+                        (v, m) => "<td>" + (m ? "" : check) + esc(v) + "</td>",
+                      )
+                      .join("") +
+                    "</tr>"
+                  );
+                })
+                .join("") +
+              "</tbody></table></div>"
+            );
+          })
+          .join("");
+      function count() {
+        const boxes = [...view.querySelectorAll("[type=checkbox]")];
+        if (!boxes.length) return;
+        boxes.forEach((box) =>
+          box.closest("tr").classList.toggle("done", box.checked),
+        );
+        const n = boxes.filter((x) => x.checked).length;
+        $("#progress").innerHTML =
+          "<small>已完成 " +
+          n +
+          " / " +
+          boxes.length +
+          ' 列　·　依實際點數勾選</small><progress max="' +
+          boxes.length +
+          '" value="' +
+          n +
+          '"></progress>';
+      }
+      el.onchange = (e) => {
+        const b = e.target;
+        if (b.type !== "checkbox") return;
+        state.done = state.done.filter((x) => x !== b.value);
+        if (b.checked) state.done.push(b.value);
+        persist();
+        count();
+      };
+      count();
+    }
+    draw();
+    window.scrollTo(0, 0);
+    if (at != null) {
+      const section = $("#b" + at);
+      const dest =
+        section &&
+        ([...section.querySelectorAll("tr")].find(
+          (r) => query && r.innerText.toLowerCase().includes(query),
+        ) ||
+          section);
+      if (dest) {
+        dest.classList.add("focus");
+        dest.scrollIntoView({ block: "center" });
+      }
+    }
+  }
+  document.onclick = (e) => {
+    const btn = e.target.closest("button");
+    if (!btn) return;
+    const { tab, jump, who, pos, q } = btn.dataset;
+    if (tab) go(who || id, tab, pos, q);
+    if (jump) $("#b" + jump).scrollIntoView();
+  };
+  search.oninput = () => {
+    const q = search.value.trim().toLowerCase();
+    if (!q) return go(id, tab);
+    const hits = [];
+    if (
+      bases.rows.some(([en, tw]) =>
+        [en, tw].some((v) => v.toLowerCase().includes(q)),
+      )
+    )
+      hits.push(
+        '<button class="hit" data-who="shadow" data-tab="底材查詢" data-q="' +
+          esc(q) +
+          '">查詢暗影底材　' +
+          esc(q) +
+          "</button>",
+      );
+    for (const i of [id, ...ids.filter((x) => x !== id)])
+      for (const [t, blocks] of Object.entries(pages(i))) {
+        if (i !== id && t === "輿圖") continue;
+        blocks.forEach((b, k) => {
+          const s =
+            b.table
+              ?.find((r) => r.join(" ").toLowerCase().includes(q))
+              ?.join(" · ") ||
+            b.p ||
+            b.h ||
+            b.sub ||
+            b.note ||
+            b.link?.[0] ||
+            "";
+          const index = s.toLowerCase().indexOf(q);
+          if (index >= 0)
+            hits.push(
+              '<button class="hit" data-who="' +
+                i +
+                '" data-tab="' +
+                t +
+                '" data-pos="' +
+                k +
+                '" data-q="' +
+                esc(q) +
+                '"><small>' +
+                (t === "輿圖" ? "共用" : catalog[i].name) +
+                " / " +
+                t +
+                "</small>" +
+                esc(s.slice(Math.max(0, index - 28), index + 86)) +
+                "</button>",
+            );
+        });
+      }
+    view.innerHTML = "<h1>搜尋結果 · " + hits.length + "</h1>" + hits.join("");
+  };
+  document.onkeydown = (e) => {
+    if (
+      e.key === "/" &&
+      !["INPUT", "TEXTAREA", "SELECT"].includes(e.target.tagName)
+    ) {
+      e.preventDefault();
+      search.focus();
+    }
+    if (e.key === "Escape" && search.value) go(id, tab);
+  };
+  $("#save").onclick = () => {
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(
+      new Blob([JSON.stringify(state)], { type: "application/json" }),
+    );
+    a.download = "poe2-progress.json";
+    a.click();
+    setTimeout(() => URL.revokeObjectURL(a.href), 2000);
+  };
+  $("#load").onclick = () => $("#upload").click();
+  $("#upload").onchange = async (e) => {
+    try {
+      const next = restore(await e.target.files[0].text());
+      if (confirm("用備份取代目前的進度？")) {
+        state = next;
+        go(ids.includes(next.id) ? next.id : id, "職業特性");
+      }
+    } catch {
+      alert("備份格式不符，原進度已保留。");
+    }
+    e.target.value = "";
+  };
+  go(id, tab);
+}
+app().catch((err) => {
+  view.textContent = "讀取攻略失敗。請從網站或本機 HTTP 伺服器開啟。";
+  console.error(err);
+});

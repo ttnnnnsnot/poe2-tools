@@ -1,0 +1,3262 @@
+{
+ "rows": [
+  [
+   "Ethereal Blade",
+   "虛空刀刃",
+   0,
+   false,
+   false
+  ],
+  [
+   "Glass Shank",
+   "玻璃利片",
+   0,
+   false,
+   false
+  ],
+  [
+   "Crone Knife",
+   "巫婆小刀",
+   0,
+   false,
+   false
+  ],
+  [
+   "Simple Dagger",
+   "簡易匕首",
+   0,
+   false,
+   false
+  ],
+  [
+   "Skinning Knife",
+   "剝皮刀",
+   0,
+   false,
+   false
+  ],
+  [
+   "Moon Dagger",
+   "月之匕首",
+   0,
+   false,
+   false
+  ],
+  [
+   "Engraved Knife",
+   "紋刻小刀",
+   0,
+   false,
+   false
+  ],
+  [
+   "Obsidian Dagger",
+   "黑曜石匕首",
+   0,
+   false,
+   false
+  ],
+  [
+   "Bloodletting Dagger",
+   "出血匕首",
+   0,
+   false,
+   false
+  ],
+  [
+   "Mail Breaker",
+   "鎖甲破壞者",
+   0,
+   false,
+   false
+  ],
+  [
+   "Phantom Kris",
+   "幻影曲刃",
+   0,
+   true,
+   true
+  ],
+  [
+   "Parrying Dagger",
+   "格擋匕首",
+   0,
+   false,
+   false
+  ],
+  [
+   "Charged Dirk",
+   "充能短劍",
+   0,
+   false,
+   false
+  ],
+  [
+   "Cinquedea",
+   "五指短劍",
+   0,
+   false,
+   false
+  ],
+  [
+   "Hexed Blade",
+   "詛咒之刃",
+   0,
+   false,
+   false
+  ],
+  [
+   "Honed Dagger",
+   "砥鋒匕首",
+   0,
+   true,
+   false
+  ],
+  [
+   "Crescent Dagger",
+   "新月匕首",
+   0,
+   false,
+   false
+  ],
+  [
+   "Ornate Knife",
+   "華麗獵刀",
+   0,
+   true,
+   false
+  ],
+  [
+   "Midnight Dirk",
+   "午夜短劍",
+   0,
+   false,
+   false
+  ],
+  [
+   "Ritual Dagger",
+   "儀式匕首",
+   0,
+   true,
+   false
+  ],
+  [
+   "Plate Piercer",
+   "穿甲匕首",
+   0,
+   true,
+   false
+  ],
+  [
+   "Spectral Kris",
+   "靈體曲刃",
+   0,
+   true,
+   true
+  ],
+  [
+   "Storm Dagger",
+   "風暴匕首",
+   0,
+   false,
+   false
+  ],
+  [
+   "Winged Dagger",
+   "羽翼匕首",
+   0,
+   false,
+   false
+  ],
+  [
+   "Runeforged Glass Shank",
+   "符鍛玻璃利片",
+   0,
+   false,
+   false
+  ],
+  [
+   "Runeforged Crone Knife",
+   "符鍛巫婆小刀",
+   0,
+   false,
+   false
+  ],
+  [
+   "Runeforged Bloodletting Dagger",
+   "符鍛出血匕首",
+   0,
+   false,
+   false
+  ],
+  [
+   "Leather Vest",
+   "皮革背心",
+   1,
+   false,
+   false
+  ],
+  [
+   "Quilted Vest",
+   "襯墊背心",
+   1,
+   false,
+   false
+  ],
+  [
+   "Pathfinder Coat",
+   "追獵者外套",
+   1,
+   false,
+   false
+  ],
+  [
+   "Shrouded Vest",
+   "籠罩背心",
+   1,
+   false,
+   false
+  ],
+  [
+   "Rhoahide Coat",
+   "恐喙鳥皮外套",
+   1,
+   false,
+   false
+  ],
+  [
+   "Studded Vest",
+   "鑲釘背心",
+   1,
+   false,
+   false
+  ],
+  [
+   "Scout's Vest",
+   "斥侯背心",
+   1,
+   false,
+   false
+  ],
+  [
+   "Serpentscale Coat",
+   "蛇鱗外套",
+   1,
+   false,
+   false
+  ],
+  [
+   "Corsair Vest",
+   "海盜背心",
+   1,
+   false,
+   false
+  ],
+  [
+   "Smuggler Coat",
+   "走私者外套",
+   1,
+   false,
+   false
+  ],
+  [
+   "Strider Vest",
+   "疾行者背心",
+   1,
+   false,
+   false
+  ],
+  [
+   "Hardleather Coat",
+   "硬皮外套",
+   1,
+   false,
+   false
+  ],
+  [
+   "Exquisite Vest",
+   "精美背心",
+   1,
+   false,
+   false
+  ],
+  [
+   "Belted Coat",
+   "束帶外套",
+   1,
+   false,
+   false
+  ],
+  [
+   "Adorned Coat",
+   "飾裝大衣",
+   1,
+   false,
+   false
+  ],
+  [
+   "Hermit Garb",
+   "隱士裝束",
+   1,
+   false,
+   false
+  ],
+  [
+   "Waxed Jacket",
+   "打蠟外衣",
+   1,
+   false,
+   false
+  ],
+  [
+   "Marabout Garb",
+   "修士裝束",
+   1,
+   false,
+   false
+  ],
+  [
+   "Wayfarer Jacket",
+   "旅人外衣",
+   1,
+   false,
+   false
+  ],
+  [
+   "Anchorite Garb",
+   "隱者裝束",
+   1,
+   false,
+   false
+  ],
+  [
+   "Scalper's Jacket",
+   "投機者外衣",
+   1,
+   false,
+   false
+  ],
+  [
+   "Scoundrel Jacket",
+   "流氓外衣",
+   1,
+   false,
+   false
+  ],
+  [
+   "Ascetic Garb",
+   "苦行者裝束",
+   1,
+   false,
+   false
+  ],
+  [
+   "Clandestine Jacket",
+   "隱蔽外衣",
+   1,
+   false,
+   false
+  ],
+  [
+   "Monastic Garb",
+   "僧侶裝束",
+   1,
+   false,
+   false
+  ],
+  [
+   "Reckoner Jacket",
+   "制裁者外衣",
+   1,
+   true,
+   true
+  ],
+  [
+   "Umbral Garb",
+   "虔誠裝束",
+   1,
+   false,
+   false
+  ],
+  [
+   "Assassin Garb",
+   "刺客裝束",
+   1,
+   true,
+   false
+  ],
+  [
+   "Runeforged Grasping Mail",
+   "符鍛貪婪鎧甲",
+   1,
+   false,
+   false
+  ],
+  [
+   "Runemastered Grasping Mail",
+   "符煉貪婪鎧甲",
+   1,
+   false,
+   false
+  ],
+  [
+   "Patchwork Vest",
+   "拼湊背心",
+   1,
+   false,
+   false
+  ],
+  [
+   "Hunting Coat",
+   "狩獵外套",
+   1,
+   false,
+   false
+  ],
+  [
+   "Riding Coat",
+   "騎乘外套",
+   1,
+   false,
+   false
+  ],
+  [
+   "Layered Vest",
+   "分層背心",
+   1,
+   false,
+   false
+  ],
+  [
+   "Runner Vest",
+   "奔走者背心",
+   1,
+   false,
+   false
+  ],
+  [
+   "Lizardscale Coat",
+   "蜥蜴鱗外套",
+   1,
+   false,
+   false
+  ],
+  [
+   "Oiled Jacket",
+   "上油外衣",
+   1,
+   false,
+   false
+  ],
+  [
+   "Evangelist Garb",
+   "傳道者裝束",
+   1,
+   false,
+   false
+  ],
+  [
+   "Itinerant Jacket",
+   "遊歷者外衣",
+   1,
+   false,
+   false
+  ],
+  [
+   "Hatungo Garb",
+   "靈語者裝束",
+   1,
+   false,
+   false
+  ],
+  [
+   "Hawker's Jacket",
+   "飼鷹者外衣",
+   1,
+   false,
+   false
+  ],
+  [
+   "Swiftstalker Coat",
+   "迅疾潛獵者外套",
+   1,
+   true,
+   false
+  ],
+  [
+   "Slipstrike Vest",
+   "快速打擊背心",
+   1,
+   true,
+   false
+  ],
+  [
+   "Wyrmscale Coat",
+   "龍鱗外套",
+   1,
+   true,
+   false
+  ],
+  [
+   "Corsair Coat",
+   "海盜外套",
+   1,
+   true,
+   false
+  ],
+  [
+   "Sleek Jacket",
+   "光滑外衣",
+   1,
+   false,
+   false
+  ],
+  [
+   "Rambler Jacket",
+   "漫步者外衣",
+   1,
+   true,
+   false
+  ],
+  [
+   "Falconer's Jacket",
+   "訓鷹者外衣",
+   1,
+   true,
+   false
+  ],
+  [
+   "Austere Garb",
+   "樸素裝束",
+   1,
+   true,
+   false
+  ],
+  [
+   "Primal Markings",
+   "野性標記",
+   1,
+   false,
+   false
+  ],
+  [
+   "Runeforged Leather Vest",
+   "符鍛皮革背心",
+   1,
+   false,
+   false
+  ],
+  [
+   "Runeforged Quilted Vest",
+   "符鍛襯墊背心",
+   1,
+   false,
+   false
+  ],
+  [
+   "Runeforged Pathfinder Coat",
+   "符鍛追獵者外套",
+   1,
+   false,
+   false
+  ],
+  [
+   "Runeforged Shrouded Vest",
+   "符鍛籠罩背心",
+   1,
+   false,
+   false
+  ],
+  [
+   "Runeforged Rhoahide Coat",
+   "符鍛恐喙鳥皮外套",
+   1,
+   false,
+   false
+  ],
+  [
+   "Runeforged Studded Vest",
+   "符鍛鑲釘背心",
+   1,
+   false,
+   false
+  ],
+  [
+   "Runeforged Scout's Vest",
+   "符鍛斥侯背心",
+   1,
+   false,
+   false
+  ],
+  [
+   "Runeforged Serpentscale Coat",
+   "符鍛蛇鱗外套",
+   1,
+   false,
+   false
+  ],
+  [
+   "Runeforged Corsair Vest",
+   "符鍛海盜背心",
+   1,
+   false,
+   false
+  ],
+  [
+   "Runeforged Smuggler Coat",
+   "符鍛走私者外套",
+   1,
+   false,
+   false
+  ],
+  [
+   "Runeforged Strider Vest",
+   "符鍛疾行者背心",
+   1,
+   false,
+   false
+  ],
+  [
+   "Runeforged Hardleather Coat",
+   "符鍛硬皮外套",
+   1,
+   false,
+   false
+  ],
+  [
+   "Runeforged Exquisite Vest",
+   "符鍛精美背心",
+   1,
+   false,
+   false
+  ],
+  [
+   "Runeforged Belted Coat",
+   "符鍛束帶外套",
+   1,
+   false,
+   false
+  ],
+  [
+   "Runeforged Adorned Coat",
+   "符鍛飾裝大衣",
+   1,
+   false,
+   false
+  ],
+  [
+   "Runeforged Hermit Garb",
+   "符鍛隱士裝束",
+   1,
+   false,
+   false
+  ],
+  [
+   "Runeforged Waxed Jacket",
+   "符鍛打蠟外衣",
+   1,
+   false,
+   false
+  ],
+  [
+   "Runeforged Marabout Garb",
+   "符鍛修士裝束",
+   1,
+   false,
+   false
+  ],
+  [
+   "Runeforged Wayfarer Jacket",
+   "符鍛旅人外衣",
+   1,
+   false,
+   false
+  ],
+  [
+   "Runeforged Anchorite Garb",
+   "符鍛隱者裝束",
+   1,
+   false,
+   false
+  ],
+  [
+   "Runeforged Scalper's Jacket",
+   "符鍛投機者外衣",
+   1,
+   false,
+   false
+  ],
+  [
+   "Runeforged Scoundrel Jacket",
+   "符鍛流氓外衣",
+   1,
+   false,
+   false
+  ],
+  [
+   "Runeforged Ascetic Garb",
+   "符鍛苦行者裝束",
+   1,
+   false,
+   false
+  ],
+  [
+   "Runeforged Clandestine Jacket",
+   "符鍛隱蔽外衣",
+   1,
+   false,
+   false
+  ],
+  [
+   "Runeforged Monastic Garb",
+   "符鍛僧侶裝束",
+   1,
+   false,
+   false
+  ],
+  [
+   "Runeforged Reckoner Jacket",
+   "符鍛制裁者外衣",
+   1,
+   false,
+   false
+  ],
+  [
+   "Runeforged Umbral Garb",
+   "符鍛虔誠裝束",
+   1,
+   false,
+   false
+  ],
+  [
+   "Runeforged Assassin Garb",
+   "符鍛刺客裝束",
+   1,
+   false,
+   false
+  ],
+  [
+   "Runeforged Sacrificial Regalia",
+   "符鍛獻祭法衣",
+   1,
+   false,
+   false
+  ],
+  [
+   "Runeforged Layered Vest",
+   "符鍛分層背心",
+   1,
+   false,
+   false
+  ],
+  [
+   "Runeforged Runner Vest",
+   "符鍛奔走者背心",
+   1,
+   false,
+   false
+  ],
+  [
+   "Runeforged Lizardscale Coat",
+   "符鍛蜥蜴鱗外套",
+   1,
+   false,
+   false
+  ],
+  [
+   "Runeforged Itinerant Jacket",
+   "符鍛遊歷者外衣",
+   1,
+   false,
+   false
+  ],
+  [
+   "Runeforged Hatungo Garb",
+   "符鍛靈語者裝束",
+   1,
+   false,
+   false
+  ],
+  [
+   "Runeforged Hawker's Jacket",
+   "符鍛飼鷹者外衣",
+   1,
+   false,
+   false
+  ],
+  [
+   "Runeforged Primal Markings",
+   "符鍛原始印記",
+   1,
+   false,
+   false
+  ],
+  [
+   "Runeforged Swiftstalker Coat",
+   "符鍛迅疾潛獵者外套",
+   1,
+   false,
+   false
+  ],
+  [
+   "Runeforged Slipstrike Vest",
+   "符鍛快速打擊背心",
+   1,
+   false,
+   false
+  ],
+  [
+   "Runeforged Wyrmscale Coat",
+   "符鍛龍鱗外套",
+   1,
+   false,
+   false
+  ],
+  [
+   "Runeforged Corsair Coat",
+   "符鍛海盜外套",
+   1,
+   false,
+   false
+  ],
+  [
+   "Runeforged Sleek Jacket",
+   "符鍛光滑外衣",
+   1,
+   false,
+   false
+  ],
+  [
+   "Runeforged Rambler Jacket",
+   "符鍛漫步者外衣",
+   1,
+   false,
+   false
+  ],
+  [
+   "Runeforged Falconer's Jacket",
+   "符鍛訓鷹者外衣",
+   1,
+   false,
+   false
+  ],
+  [
+   "Runeforged Austere Garb",
+   "符鍛樸素裝束",
+   1,
+   false,
+   false
+  ],
+  [
+   "Runemastered Leather Vest",
+   "符煉皮革背心",
+   1,
+   false,
+   false
+  ],
+  [
+   "Runemastered Quilted Vest",
+   "符煉襯墊背心",
+   1,
+   false,
+   false
+  ],
+  [
+   "Runemastered Pathfinder Coat",
+   "符煉追獵者外套",
+   1,
+   false,
+   false
+  ],
+  [
+   "Runemastered Shrouded Vest",
+   "符煉籠罩背心",
+   1,
+   false,
+   false
+  ],
+  [
+   "Runemastered Rhoahide Coat",
+   "符煉恐喙鳥皮外套",
+   1,
+   false,
+   false
+  ],
+  [
+   "Runemastered Studded Vest",
+   "符煉鑲釘背心",
+   1,
+   false,
+   false
+  ],
+  [
+   "Runemastered Scout's Vest",
+   "符煉斥侯背心",
+   1,
+   false,
+   false
+  ],
+  [
+   "Runemastered Serpentscale Coat",
+   "符煉蛇鱗外套",
+   1,
+   false,
+   false
+  ],
+  [
+   "Runemastered Smuggler Coat",
+   "符煉走私者外套",
+   1,
+   false,
+   false
+  ],
+  [
+   "Runemastered Strider Vest",
+   "符煉疾行者背心",
+   1,
+   false,
+   false
+  ],
+  [
+   "Runemastered Exquisite Vest",
+   "符煉精美背心",
+   1,
+   false,
+   false
+  ],
+  [
+   "Runemastered Adorned Coat",
+   "符煉飾裝大衣",
+   1,
+   false,
+   false
+  ],
+  [
+   "Runemastered Hermit Garb",
+   "符煉隱士裝束",
+   1,
+   false,
+   false
+  ],
+  [
+   "Runemastered Waxed Jacket",
+   "符煉打蠟外衣",
+   1,
+   false,
+   false
+  ],
+  [
+   "Runemastered Marabout Garb",
+   "符煉修士裝束",
+   1,
+   false,
+   false
+  ],
+  [
+   "Runemastered Wayfarer Jacket",
+   "符煉旅人外衣",
+   1,
+   false,
+   false
+  ],
+  [
+   "Runemastered Anchorite Garb",
+   "符煉隱者裝束",
+   1,
+   false,
+   false
+  ],
+  [
+   "Runemastered Scalper's Jacket",
+   "符煉投機者外衣",
+   1,
+   false,
+   false
+  ],
+  [
+   "Runemastered Reckoner Jacket",
+   "符煉制裁者外衣",
+   1,
+   false,
+   false
+  ],
+  [
+   "Runemastered Assassin Garb",
+   "符煉刺客裝束",
+   1,
+   false,
+   false
+  ],
+  [
+   "Runemastered Primal Markings",
+   "符煉野性標記",
+   1,
+   false,
+   false
+  ],
+  [
+   "Runemastered Ascetic Garb",
+   "符煉苦行者裝束",
+   1,
+   false,
+   false
+  ],
+  [
+   "Shabby Hood",
+   "破舊兜帽",
+   2,
+   false,
+   false
+  ],
+  [
+   "Felt Cap",
+   "毛氈便帽",
+   2,
+   false,
+   false
+  ],
+  [
+   "Lace Hood",
+   "綁帶兜帽",
+   2,
+   false,
+   false
+  ],
+  [
+   "Swathed Cap",
+   "裹頭便帽",
+   2,
+   false,
+   false
+  ],
+  [
+   "Hunter Hood",
+   "獵者之兜",
+   2,
+   false,
+   false
+  ],
+  [
+   "Viper Cap",
+   "毒蛇便帽",
+   2,
+   false,
+   false
+  ],
+  [
+   "Corsair Cap",
+   "海盜便帽",
+   2,
+   false,
+   false
+  ],
+  [
+   "Leatherbound Hood",
+   "皮革兜帽",
+   2,
+   false,
+   false
+  ],
+  [
+   "Velvet Cap",
+   "天鵝絨便帽",
+   2,
+   false,
+   false
+  ],
+  [
+   "Covert Hood",
+   "隱蔽兜帽",
+   2,
+   false,
+   false
+  ],
+  [
+   "Plumed Cap",
+   "羽毛便帽",
+   2,
+   false,
+   false
+  ],
+  [
+   "Twig Circlet",
+   "嫩枝頭環",
+   2,
+   false,
+   false
+  ],
+  [
+   "Wicker Tiara",
+   "枝條頭冠",
+   2,
+   false,
+   false
+  ],
+  [
+   "Beaded Circlet",
+   "串珠頭環",
+   2,
+   false,
+   false
+  ],
+  [
+   "Chain Tiara",
+   "鎖鍊頭冠",
+   2,
+   false,
+   false
+  ],
+  [
+   "Feathered Tiara",
+   "羽毛頭冠",
+   2,
+   false,
+   false
+  ],
+  [
+   "Gold Circlet",
+   "黃金頭環",
+   2,
+   false,
+   false
+  ],
+  [
+   "Vermeil Circlet",
+   "鍍金頭環",
+   2,
+   false,
+   false
+  ],
+  [
+   "Jade Tiara",
+   "翠玉頭冠",
+   2,
+   false,
+   false
+  ],
+  [
+   "Noble Circlet",
+   "貴族頭環",
+   2,
+   false,
+   false
+  ],
+  [
+   "Twilight Tiara",
+   "暮光頭冠",
+   2,
+   false,
+   false
+  ],
+  [
+   "Magus Tiara",
+   "瑪格思頭冠",
+   2,
+   false,
+   false
+  ],
+  [
+   "Hewn Mask",
+   "粗製之面",
+   2,
+   false,
+   false
+  ],
+  [
+   "Face Mask",
+   "護臉之面",
+   2,
+   false,
+   false
+  ],
+  [
+   "Hooded Mask",
+   "風帽之面",
+   2,
+   false,
+   false
+  ],
+  [
+   "Veiled Mask",
+   "隱匿之面",
+   2,
+   false,
+   false
+  ],
+  [
+   "Tribal Mask",
+   "部落之面",
+   2,
+   false,
+   false
+  ],
+  [
+   "Solid Mask",
+   "堅固之面",
+   2,
+   false,
+   false
+  ],
+  [
+   "Shaded Mask",
+   "陰影之面",
+   2,
+   false,
+   false
+  ],
+  [
+   "Death Mask",
+   "死亡之面",
+   2,
+   false,
+   false
+  ],
+  [
+   "Rotted Hood",
+   "破爛兜帽",
+   2,
+   false,
+   false
+  ],
+  [
+   "Wool Cap",
+   "羊毛便帽",
+   2,
+   false,
+   false
+  ],
+  [
+   "Narrow Hood",
+   "狹窄兜帽",
+   2,
+   false,
+   false
+  ],
+  [
+   "Wrapped Cap",
+   "纏繞便帽",
+   2,
+   false,
+   false
+  ],
+  [
+   "Deerstalker Hood",
+   "獵鹿者之兜",
+   2,
+   false,
+   false
+  ],
+  [
+   "Druidic Circlet",
+   "德魯伊頭環",
+   2,
+   false,
+   false
+  ],
+  [
+   "Avian Tiara",
+   "飛羽頭冠",
+   2,
+   false,
+   false
+  ],
+  [
+   "Desert Circlet",
+   "沙漠頭環",
+   2,
+   false,
+   false
+  ],
+  [
+   "Sandsworn Tiara",
+   "沙誓頭冠",
+   2,
+   false,
+   false
+  ],
+  [
+   "Jungle Tiara",
+   "叢林頭冠",
+   2,
+   false,
+   false
+  ],
+  [
+   "Oak Mask",
+   "橡木之面",
+   2,
+   false,
+   false
+  ],
+  [
+   "Bandit Mask",
+   "盜賊之面",
+   2,
+   false,
+   false
+  ],
+  [
+   "Skulking Mask",
+   "潛伏之面",
+   2,
+   false,
+   false
+  ],
+  [
+   "Pariah Mask",
+   "輕蔑之面",
+   2,
+   false,
+   false
+  ],
+  [
+   "Avian Mask",
+   "飛羽之面",
+   2,
+   false,
+   false
+  ],
+  [
+   "Woven Cap",
+   "編織便帽",
+   2,
+   false,
+   false
+  ],
+  [
+   "Desert Cap",
+   "沙漠便帽",
+   2,
+   false,
+   false
+  ],
+  [
+   "Trapper Hood",
+   "捕獵者之兜",
+   2,
+   true,
+   false
+  ],
+  [
+   "Freebooter Cap",
+   "劫掠者便帽",
+   2,
+   true,
+   false
+  ],
+  [
+   "Skycrown Tiara",
+   "天冠頭冠",
+   2,
+   false,
+   false
+  ],
+  [
+   "Sorcerous Tiara",
+   "巫術頭冠",
+   2,
+   false,
+   false
+  ],
+  [
+   "Kamasan Tiara",
+   "卡瑪薩頭冠",
+   2,
+   true,
+   false
+  ],
+  [
+   "Ancestral Tiara",
+   "先祖頭冠",
+   2,
+   true,
+   false
+  ],
+  [
+   "Brigand Mask",
+   "強盜之面",
+   2,
+   false,
+   false
+  ],
+  [
+   "Faridun Mask",
+   "法里登之面",
+   2,
+   false,
+   false
+  ],
+  [
+   "Soaring Mask",
+   "翱翔之面",
+   2,
+   true,
+   false
+  ],
+  [
+   "Grinning Mask",
+   "獰笑之面",
+   2,
+   true,
+   false
+  ],
+  [
+   "Runeforged Shabby Hood",
+   "符鍛破舊兜帽",
+   2,
+   false,
+   false
+  ],
+  [
+   "Runeforged Felt Cap",
+   "符鍛毛氈便帽",
+   2,
+   false,
+   false
+  ],
+  [
+   "Runeforged Lace Hood",
+   "符鍛綁帶兜帽",
+   2,
+   false,
+   false
+  ],
+  [
+   "Runeforged Swathed Cap",
+   "符鍛裹頭便帽",
+   2,
+   false,
+   false
+  ],
+  [
+   "Runeforged Hunter Hood",
+   "符鍛獵者之兜",
+   2,
+   false,
+   false
+  ],
+  [
+   "Runeforged Viper Cap",
+   "符鍛毒蛇便帽",
+   2,
+   false,
+   false
+  ],
+  [
+   "Runeforged Corsair Cap",
+   "符鍛海盜便帽",
+   2,
+   false,
+   false
+  ],
+  [
+   "Runeforged Leatherbound Hood",
+   "符鍛皮革兜帽",
+   2,
+   false,
+   false
+  ],
+  [
+   "Runeforged Velvet Cap",
+   "符鍛天鵝絨便帽",
+   2,
+   false,
+   false
+  ],
+  [
+   "Runeforged Covert Hood",
+   "符鍛隱蔽兜帽",
+   2,
+   false,
+   false
+  ],
+  [
+   "Runeforged Plumed Cap",
+   "符鍛羽毛便帽",
+   2,
+   false,
+   false
+  ],
+  [
+   "Runeforged Twig Circlet",
+   "符鍛嫩枝頭環",
+   2,
+   false,
+   false
+  ],
+  [
+   "Runeforged Wicker Tiara",
+   "符鍛枝條頭冠",
+   2,
+   false,
+   false
+  ],
+  [
+   "Runeforged Beaded Circlet",
+   "符鍛串珠頭環",
+   2,
+   false,
+   false
+  ],
+  [
+   "Runeforged Chain Tiara",
+   "符鍛鎖鍊頭冠",
+   2,
+   false,
+   false
+  ],
+  [
+   "Runeforged Feathered Tiara",
+   "符鍛羽毛頭冠",
+   2,
+   false,
+   false
+  ],
+  [
+   "Runeforged Gold Circlet",
+   "符鍛黃金頭環",
+   2,
+   false,
+   false
+  ],
+  [
+   "Runeforged Vermeil Circlet",
+   "符鍛鍍金頭環",
+   2,
+   false,
+   false
+  ],
+  [
+   "Runeforged Jade Tiara",
+   "符鍛翠玉頭冠",
+   2,
+   false,
+   false
+  ],
+  [
+   "Runeforged Noble Circlet",
+   "符鍛貴族頭環",
+   2,
+   false,
+   false
+  ],
+  [
+   "Runeforged Twilight Tiara",
+   "符鍛暮光頭冠",
+   2,
+   false,
+   false
+  ],
+  [
+   "Runeforged Magus Tiara",
+   "符鍛瑪格思頭冠",
+   2,
+   false,
+   false
+  ],
+  [
+   "Runeforged Hewn Mask",
+   "符鍛粗製之面",
+   2,
+   false,
+   false
+  ],
+  [
+   "Runeforged Face Mask",
+   "符鍛護臉之面",
+   2,
+   false,
+   false
+  ],
+  [
+   "Runeforged Hooded Mask",
+   "符鍛風帽之面",
+   2,
+   false,
+   false
+  ],
+  [
+   "Runeforged Veiled Mask",
+   "符鍛隱匿之面",
+   2,
+   false,
+   false
+  ],
+  [
+   "Runeforged Tribal Mask",
+   "符鍛部落之面",
+   2,
+   false,
+   false
+  ],
+  [
+   "Runeforged Solid Mask",
+   "符鍛堅固之面",
+   2,
+   false,
+   false
+  ],
+  [
+   "Runeforged Shaded Mask",
+   "符鍛陰影之面",
+   2,
+   false,
+   false
+  ],
+  [
+   "Runeforged Death Mask",
+   "符鍛死亡之面",
+   2,
+   false,
+   false
+  ],
+  [
+   "Runeforged Wrapped Cap",
+   "符鍛纏繞便帽",
+   2,
+   false,
+   false
+  ],
+  [
+   "Runeforged Deerstalker Hood",
+   "符鍛獵鹿者之兜",
+   2,
+   false,
+   false
+  ],
+  [
+   "Runeforged Sandsworn Tiara",
+   "符鍛沙誓頭冠",
+   2,
+   false,
+   false
+  ],
+  [
+   "Runeforged Jungle Tiara",
+   "符鍛叢林頭冠",
+   2,
+   false,
+   false
+  ],
+  [
+   "Runeforged Pariah Mask",
+   "符鍛輕蔑之面",
+   2,
+   false,
+   false
+  ],
+  [
+   "Runeforged Avian Mask",
+   "符鍛飛羽之面",
+   2,
+   false,
+   false
+  ],
+  [
+   "Runeforged Woven Cap",
+   "符鍛編織便帽",
+   2,
+   false,
+   false
+  ],
+  [
+   "Runeforged Desert Cap",
+   "符鍛沙漠便帽",
+   2,
+   false,
+   false
+  ],
+  [
+   "Runeforged Trapper Hood",
+   "符鍛符鍛捕獵者之兜",
+   2,
+   false,
+   false
+  ],
+  [
+   "Runeforged Freebooter Cap",
+   "符鍛符鍛劫掠者便帽",
+   2,
+   false,
+   false
+  ],
+  [
+   "Runeforged Skycrown Tiara",
+   "符鍛天冠頭冠",
+   2,
+   false,
+   false
+  ],
+  [
+   "Runeforged Sorcerous Tiara",
+   "符鍛巫術頭冠",
+   2,
+   false,
+   false
+  ],
+  [
+   "Runeforged Kamasan Tiara",
+   "符鍛卡瑪薩頭冠",
+   2,
+   false,
+   false
+  ],
+  [
+   "Runeforged Ancestral Tiara",
+   "符鍛先祖頭冠",
+   2,
+   false,
+   false
+  ],
+  [
+   "Runeforged Brigand Mask",
+   "符鍛強盜之面",
+   2,
+   false,
+   false
+  ],
+  [
+   "Runeforged Faridun Mask",
+   "符鍛法里登之面",
+   2,
+   false,
+   false
+  ],
+  [
+   "Runeforged Soaring Mask",
+   "符鍛翱翔之面",
+   2,
+   false,
+   false
+  ],
+  [
+   "Runeforged Grinning Mask",
+   "符鍛獰笑之面",
+   2,
+   false,
+   false
+  ],
+  [
+   "Runemastered Lace Hood",
+   "符煉綁帶兜帽",
+   2,
+   false,
+   false
+  ],
+  [
+   "Runemastered Felt Cap",
+   "符煉毛氈便帽",
+   2,
+   false,
+   false
+  ],
+  [
+   "Runemastered Hunter Hood",
+   "符煉獵者之兜",
+   2,
+   false,
+   false
+  ],
+  [
+   "Runemastered Viper Cap",
+   "符煉毒蛇便帽",
+   2,
+   false,
+   false
+  ],
+  [
+   "Runemastered Corsair Cap",
+   "符煉海盜便帽",
+   2,
+   false,
+   false
+  ],
+  [
+   "Runemastered Leatherbound Hood",
+   "符煉皮革兜帽",
+   2,
+   false,
+   false
+  ],
+  [
+   "Runemastered Velvet Cap",
+   "符煉天鵝絨便帽",
+   2,
+   false,
+   false
+  ],
+  [
+   "Runemastered Covert Hood",
+   "符煉隱蔽兜帽",
+   2,
+   false,
+   false
+  ],
+  [
+   "Runemastered Plumed Cap",
+   "符煉羽毛便帽",
+   2,
+   false,
+   false
+  ],
+  [
+   "Runemastered Twig Circlet",
+   "符煉嫩枝頭環",
+   2,
+   false,
+   false
+  ],
+  [
+   "Runemastered Wicker Tiara",
+   "符煉枝條頭冠",
+   2,
+   false,
+   false
+  ],
+  [
+   "Runemastered Beaded Circlet",
+   "符煉串珠頭環",
+   2,
+   false,
+   false
+  ],
+  [
+   "Runemastered Chain Tiara",
+   "符煉鎖鍊頭冠",
+   2,
+   false,
+   false
+  ],
+  [
+   "Runemastered Feathered Tiara",
+   "符煉羽毛頭冠",
+   2,
+   false,
+   false
+  ],
+  [
+   "Runemastered Gold Circlet",
+   "符煉黃金頭環",
+   2,
+   false,
+   false
+  ],
+  [
+   "Runemastered Vermeil Circlet",
+   "符煉鍍金頭環",
+   2,
+   false,
+   false
+  ],
+  [
+   "Runemastered Jade Tiara",
+   "符煉翠玉頭冠",
+   2,
+   false,
+   false
+  ],
+  [
+   "Runemastered Twilight Tiara",
+   "符煉暮光頭冠",
+   2,
+   false,
+   false
+  ],
+  [
+   "Runemastered Magus Tiara",
+   "符煉瑪格思頭冠",
+   2,
+   false,
+   false
+  ],
+  [
+   "Runemastered Hewn Mask",
+   "符煉粗製之面",
+   2,
+   false,
+   false
+  ],
+  [
+   "Runemastered Face Mask",
+   "符煉護臉之面",
+   2,
+   false,
+   false
+  ],
+  [
+   "Runemastered Hooded Mask",
+   "符煉風帽之面",
+   2,
+   false,
+   false
+  ],
+  [
+   "Runemastered Veiled Mask",
+   "符煉隱匿之面",
+   2,
+   false,
+   false
+  ],
+  [
+   "Runemastered Tribal Mask",
+   "符煉部落之面",
+   2,
+   false,
+   false
+  ],
+  [
+   "Runemastered Solid Mask",
+   "符煉堅固之面",
+   2,
+   false,
+   false
+  ],
+  [
+   "Runemastered Death Mask",
+   "符煉死亡之面",
+   2,
+   false,
+   false
+  ],
+  [
+   "Runemastered Shaded Mask",
+   "符煉陰影之面",
+   2,
+   false,
+   false
+  ],
+  [
+   "Suede Bracers",
+   "麂皮護腕",
+   3,
+   false,
+   false
+  ],
+  [
+   "Firm Bracers",
+   "穩固護腕",
+   3,
+   false,
+   false
+  ],
+  [
+   "Bound Bracers",
+   "緊縛護腕",
+   3,
+   false,
+   false
+  ],
+  [
+   "Sectioned Bracers",
+   "分段護腕",
+   3,
+   false,
+   false
+  ],
+  [
+   "Spined Bracers",
+   "棘刺護腕",
+   3,
+   false,
+   false
+  ],
+  [
+   "Fine Bracers",
+   "精良護腕",
+   3,
+   false,
+   false
+  ],
+  [
+   "Hardened Bracers",
+   "硬化護腕",
+   3,
+   false,
+   false
+  ],
+  [
+   "Engraved Bracers",
+   "紋刻護腕",
+   3,
+   false,
+   false
+  ],
+  [
+   "Gauze Wraps",
+   "紗布裹手",
+   3,
+   false,
+   false
+  ],
+  [
+   "Linen Wraps",
+   "麻布裹手",
+   3,
+   false,
+   false
+  ],
+  [
+   "Spiral Wraps",
+   "盤繞裹手",
+   3,
+   false,
+   false
+  ],
+  [
+   "Buckled Wraps",
+   "帶扣裹手",
+   3,
+   false,
+   false
+  ],
+  [
+   "Furtive Wraps",
+   "隱秘裹手",
+   3,
+   false,
+   false
+  ],
+  [
+   "Utility Wraps",
+   "實用裹手",
+   3,
+   false,
+   false
+  ],
+  [
+   "Hunting Bracers",
+   "狩獵護腕",
+   3,
+   false,
+   false
+  ],
+  [
+   "Swift Bracers",
+   "迅疾護腕",
+   3,
+   false,
+   false
+  ],
+  [
+   "Refined Bracers",
+   "精製護腕",
+   3,
+   false,
+   false
+  ],
+  [
+   "Spiked Bracers",
+   "尖刺護腕",
+   3,
+   false,
+   false
+  ],
+  [
+   "Bandage Wraps",
+   "繃帶裹手",
+   3,
+   false,
+   false
+  ],
+  [
+   "Cambric Wraps",
+   "棉布裹手",
+   3,
+   false,
+   false
+  ],
+  [
+   "Adorned Wraps",
+   "裝飾裹手",
+   3,
+   false,
+   false
+  ],
+  [
+   "Stalking Bracers",
+   "潛獵護腕",
+   3,
+   false,
+   false
+  ],
+  [
+   "Grand Bracers",
+   "宏偉護腕",
+   3,
+   false,
+   false
+  ],
+  [
+   "Barbed Bracers",
+   "鉤刺護腕",
+   3,
+   true,
+   false
+  ],
+  [
+   "Polished Bracers",
+   "亮澤護腕",
+   3,
+   true,
+   false
+  ],
+  [
+   "War Wraps",
+   "戰爭裹手",
+   3,
+   true,
+   true
+  ],
+  [
+   "Elegant Wraps",
+   "優雅裹手",
+   3,
+   false,
+   false
+  ],
+  [
+   "Vaal Wraps",
+   "瓦爾裹手",
+   3,
+   true,
+   false
+  ],
+  [
+   "Secured Wraps",
+   "牢固裹手",
+   3,
+   true,
+   false
+  ],
+  [
+   "Runeforged Suede Bracers",
+   "符鍛麂皮護腕",
+   3,
+   false,
+   false
+  ],
+  [
+   "Runeforged Firm Bracers",
+   "符鍛穩固護腕",
+   3,
+   false,
+   false
+  ],
+  [
+   "Runeforged Bound Bracers",
+   "符鍛緊縛護腕",
+   3,
+   false,
+   false
+  ],
+  [
+   "Runeforged Sectioned Bracers",
+   "符鍛分段護腕",
+   3,
+   false,
+   false
+  ],
+  [
+   "Runeforged Spined Bracers",
+   "符鍛棘刺護腕",
+   3,
+   false,
+   false
+  ],
+  [
+   "Runeforged Fine Bracers",
+   "符鍛精良護腕",
+   3,
+   false,
+   false
+  ],
+  [
+   "Runeforged Hardened Bracers",
+   "符鍛硬化護腕",
+   3,
+   false,
+   false
+  ],
+  [
+   "Runeforged Engraved Bracers",
+   "符鍛紋刻護腕",
+   3,
+   false,
+   false
+  ],
+  [
+   "Runeforged Gauze Wraps",
+   "符鍛紗布裹手",
+   3,
+   false,
+   false
+  ],
+  [
+   "Runeforged Linen Wraps",
+   "符鍛麻布裹手",
+   3,
+   false,
+   false
+  ],
+  [
+   "Runeforged Spiral Wraps",
+   "符鍛盤繞裹手",
+   3,
+   false,
+   false
+  ],
+  [
+   "Runeforged Buckled Wraps",
+   "符鍛帶扣裹手",
+   3,
+   false,
+   false
+  ],
+  [
+   "Runeforged Furtive Wraps",
+   "符鍛隱秘裹手",
+   3,
+   false,
+   false
+  ],
+  [
+   "Runeforged Utility Wraps",
+   "符鍛實用裹手",
+   3,
+   false,
+   false
+  ],
+  [
+   "Runeforged Refined Bracers",
+   "符鍛精製護腕",
+   3,
+   false,
+   false
+  ],
+  [
+   "Runeforged Spiked Bracers",
+   "符鍛尖刺護腕",
+   3,
+   false,
+   false
+  ],
+  [
+   "Runeforged Adorned Wraps",
+   "符鍛裝飾裹手",
+   3,
+   false,
+   false
+  ],
+  [
+   "Runeforged Stalking Bracers",
+   "符鍛潛獵護腕",
+   3,
+   false,
+   false
+  ],
+  [
+   "Runeforged Grand Bracers",
+   "符鍛宏偉護腕",
+   3,
+   false,
+   false
+  ],
+  [
+   "Runeforged Barbed Bracers",
+   "符鍛鉤刺護腕",
+   3,
+   false,
+   false
+  ],
+  [
+   "Runeforged Polished Bracers",
+   "符鍛亮澤護腕",
+   3,
+   false,
+   false
+  ],
+  [
+   "Runeforged War Wraps",
+   "符鍛戰爭裹手",
+   3,
+   false,
+   false
+  ],
+  [
+   "Runeforged Elegant Wraps",
+   "符鍛優雅裹手",
+   3,
+   false,
+   false
+  ],
+  [
+   "Runeforged Vaal Wraps",
+   "符鍛瓦爾裹手",
+   3,
+   false,
+   false
+  ],
+  [
+   "Runeforged Secured Wraps",
+   "符鍛牢固裹手",
+   3,
+   false,
+   false
+  ],
+  [
+   "Runemastered Suede Bracers",
+   "符煉麂皮護腕",
+   3,
+   false,
+   false
+  ],
+  [
+   "Runemastered Firm Bracers",
+   "符煉穩固護腕",
+   3,
+   false,
+   false
+  ],
+  [
+   "Runemastered Sectioned Bracers",
+   "符煉分段護腕",
+   3,
+   false,
+   false
+  ],
+  [
+   "Runemastered Spined Bracers",
+   "符煉棘刺護腕",
+   3,
+   false,
+   false
+  ],
+  [
+   "Runemastered Fine Bracers",
+   "符煉精良護腕",
+   3,
+   false,
+   false
+  ],
+  [
+   "Runemastered Linen Wraps",
+   "符煉麻布裹手",
+   3,
+   false,
+   false
+  ],
+  [
+   "Runemastered Spiral Wraps",
+   "符煉盤繞裹手",
+   3,
+   false,
+   false
+  ],
+  [
+   "Runemastered Buckled Wraps",
+   "符煉帶扣裹手",
+   3,
+   false,
+   false
+  ],
+  [
+   "Runemastered Furtive Wraps",
+   "符煉隱秘裹手",
+   3,
+   false,
+   false
+  ],
+  [
+   "Runemastered Utility Wraps",
+   "符煉實用裹手",
+   3,
+   false,
+   false
+  ],
+  [
+   "Rawhide Boots",
+   "生皮長靴",
+   4,
+   false,
+   false
+  ],
+  [
+   "Laced Boots",
+   "飾帶長靴",
+   4,
+   false,
+   false
+  ],
+  [
+   "Embossed Boots",
+   "浮雕長靴",
+   4,
+   false,
+   false
+  ],
+  [
+   "Studded Boots",
+   "鉚釘長靴",
+   4,
+   false,
+   false
+  ],
+  [
+   "Lizardscale Boots",
+   "蜥蜴鱗長靴",
+   4,
+   false,
+   false
+  ],
+  [
+   "Flared Boots",
+   "閃耀長靴",
+   4,
+   false,
+   false
+  ],
+  [
+   "Leatherplate Boots",
+   "皮甲長靴",
+   4,
+   false,
+   false
+  ],
+  [
+   "Embroidered Boots",
+   "刺繡長靴",
+   4,
+   false,
+   false
+  ],
+  [
+   "Frayed Shoes",
+   "磨損輕鞋",
+   4,
+   false,
+   false
+  ],
+  [
+   "Threaded Shoes",
+   "縫紉輕鞋",
+   4,
+   false,
+   false
+  ],
+  [
+   "Hunting Shoes",
+   "狩獵輕鞋",
+   4,
+   false,
+   false
+  ],
+  [
+   "Steelpoint Shoes",
+   "鋼尖輕鞋",
+   4,
+   false,
+   false
+  ],
+  [
+   "Velour Shoes",
+   "絲絨輕鞋",
+   4,
+   false,
+   false
+  ],
+  [
+   "Bladed Shoes",
+   "片狀輕鞋",
+   4,
+   false,
+   false
+  ],
+  [
+   "Bound Boots",
+   "綑綁長靴",
+   4,
+   false,
+   false
+  ],
+  [
+   "Sleek Boots",
+   "光滑長靴",
+   4,
+   false,
+   false
+  ],
+  [
+   "Serpentscale Boots",
+   "蛇鱗長靴",
+   4,
+   false,
+   false
+  ],
+  [
+   "Wayfarer Shoes",
+   "旅行者輕鞋",
+   4,
+   false,
+   false
+  ],
+  [
+   "Silverbuckled Shoes",
+   "銀扣輕鞋",
+   4,
+   false,
+   false
+  ],
+  [
+   "Treerunner Shoes",
+   "樹行者輕鞋",
+   4,
+   false,
+   false
+  ],
+  [
+   "Cinched Boots",
+   "繫帶長靴",
+   4,
+   false,
+   false
+  ],
+  [
+   "Cavalry Boots",
+   "騎兵長靴",
+   4,
+   false,
+   false
+  ],
+  [
+   "Dragonscale Boots",
+   "龍鱗長靴",
+   4,
+   true,
+   false
+  ],
+  [
+   "Drakeskin Boots",
+   "龍膚長靴",
+   4,
+   true,
+   false
+  ],
+  [
+   "Wanderer Shoes",
+   "漫遊者輕鞋",
+   4,
+   false,
+   false
+  ],
+  [
+   "Charmed Shoes",
+   "護符輕鞋",
+   4,
+   false,
+   false
+  ],
+  [
+   "Quickslip Shoes",
+   "速行輕鞋",
+   4,
+   true,
+   false
+  ],
+  [
+   "Daggerfoot Shoes",
+   "捷足輕鞋",
+   4,
+   true,
+   false
+  ],
+  [
+   "Runeforged Rawhide Boots",
+   "符鍛生皮長靴",
+   4,
+   false,
+   false
+  ],
+  [
+   "Runeforged Laced Boots",
+   "符鍛飾帶長靴",
+   4,
+   false,
+   false
+  ],
+  [
+   "Runeforged Embossed Boots",
+   "符鍛浮雕長靴",
+   4,
+   false,
+   false
+  ],
+  [
+   "Runeforged Studded Boots",
+   "符鍛鉚釘長靴",
+   4,
+   false,
+   false
+  ],
+  [
+   "Runeforged Lizardscale Boots",
+   "符鍛蜥蜴鱗長靴",
+   4,
+   false,
+   false
+  ],
+  [
+   "Runeforged Flared Boots",
+   "符鍛閃耀長靴",
+   4,
+   false,
+   false
+  ],
+  [
+   "Runeforged Leatherplate Boots",
+   "符鍛皮甲長靴",
+   4,
+   false,
+   false
+  ],
+  [
+   "Runeforged Embroidered Boots",
+   "符鍛刺繡長靴",
+   4,
+   false,
+   false
+  ],
+  [
+   "Runeforged Frayed Shoes",
+   "符鍛磨損輕鞋",
+   4,
+   false,
+   false
+  ],
+  [
+   "Runeforged Threaded Shoes",
+   "符鍛縫紉輕鞋",
+   4,
+   false,
+   false
+  ],
+  [
+   "Runeforged Hunting Shoes",
+   "符鍛狩獵輕鞋",
+   4,
+   false,
+   false
+  ],
+  [
+   "Runeforged Steelpoint Shoes",
+   "符鍛鋼尖輕鞋",
+   4,
+   false,
+   false
+  ],
+  [
+   "Runeforged Velour Shoes",
+   "符鍛絲絨輕鞋",
+   4,
+   false,
+   false
+  ],
+  [
+   "Runeforged Bladed Shoes",
+   "符鍛片狀輕鞋",
+   4,
+   false,
+   false
+  ],
+  [
+   "Runeforged Serpentscale Boots",
+   "符鍛蛇鱗長靴",
+   4,
+   false,
+   false
+  ],
+  [
+   "Runeforged Treerunner Shoes",
+   "符鍛樹行者輕鞋",
+   4,
+   false,
+   false
+  ],
+  [
+   "Runeforged Cinched Boots",
+   "符鍛繫帶長靴",
+   4,
+   false,
+   false
+  ],
+  [
+   "Runeforged Cavalry Boots",
+   "符鍛騎兵長靴",
+   4,
+   false,
+   false
+  ],
+  [
+   "Runeforged Dragonscale Boots",
+   "符鍛龍鱗長靴",
+   4,
+   false,
+   false
+  ],
+  [
+   "Runeforged Drakeskin Boots",
+   "符鍛龍膚長靴",
+   4,
+   false,
+   false
+  ],
+  [
+   "Runeforged Wanderer Shoes",
+   "符鍛漫遊者輕鞋",
+   4,
+   false,
+   false
+  ],
+  [
+   "Runeforged Charmed Shoes",
+   "符鍛護符輕鞋",
+   4,
+   false,
+   false
+  ],
+  [
+   "Runeforged Quickslip Shoes",
+   "符鍛速行輕鞋",
+   4,
+   false,
+   false
+  ],
+  [
+   "Runeforged Daggerfoot Shoes",
+   "符鍛捷足輕鞋",
+   4,
+   false,
+   false
+  ],
+  [
+   "Runemastered Laced Boots",
+   "符煉飾帶長靴",
+   4,
+   false,
+   false
+  ],
+  [
+   "Runemastered Embossed Boots",
+   "符煉浮雕長靴",
+   4,
+   false,
+   false
+  ],
+  [
+   "Runemastered Studded Boots",
+   "符煉鉚釘長靴",
+   4,
+   false,
+   false
+  ],
+  [
+   "Runemastered Lizardscale Boots",
+   "符煉蜥蜴鱗長靴",
+   4,
+   false,
+   false
+  ],
+  [
+   "Runemastered Cinched Boots",
+   "符煉繫帶長靴",
+   4,
+   false,
+   false
+  ],
+  [
+   "Runemastered Threaded Shoes",
+   "符煉縫紉輕鞋",
+   4,
+   false,
+   false
+  ],
+  [
+   "Runemastered Hunting Shoes",
+   "符煉狩獵輕鞋",
+   4,
+   false,
+   false
+  ],
+  [
+   "Runemastered Velour Shoes",
+   "符煉絲絨輕鞋",
+   4,
+   false,
+   false
+  ],
+  [
+   "Runemastered Frayed Shoes",
+   "符煉磨損輕鞋",
+   4,
+   false,
+   false
+  ],
+  [
+   "Iron Ring",
+   "鍛鐵戒指",
+   5,
+   false,
+   false
+  ],
+  [
+   "Lazuli Ring",
+   "青金石戒指",
+   5,
+   false,
+   false
+  ],
+  [
+   "Ruby Ring",
+   "紅玉戒指",
+   5,
+   false,
+   false
+  ],
+  [
+   "Sapphire Ring",
+   "藍玉戒指",
+   5,
+   false,
+   false
+  ],
+  [
+   "Topaz Ring",
+   "黃玉戒指",
+   5,
+   false,
+   false
+  ],
+  [
+   "Amethyst Ring",
+   "紫晶戒指",
+   5,
+   true,
+   false
+  ],
+  [
+   "Emerald Ring",
+   "綠寶石戒指",
+   5,
+   false,
+   false
+  ],
+  [
+   "Prismatic Ring",
+   "三相戒指",
+   5,
+   true,
+   false
+  ],
+  [
+   "Gold Ring",
+   "金光戒指",
+   5,
+   false,
+   false
+  ],
+  [
+   "Unset Ring",
+   "潛能之戒",
+   5,
+   false,
+   false
+  ],
+  [
+   "Two-Stone Ring",
+   "雙玉戒指",
+   5,
+   true,
+   false
+  ],
+  [
+   "Biostatic Ring",
+   "恆生之戒",
+   5,
+   true,
+   false
+  ],
+  [
+   "Vitalic Ring",
+   "維生之戒",
+   5,
+   true,
+   false
+  ],
+  [
+   "Mnemonic Ring",
+   "憶念之戒",
+   5,
+   false,
+   false
+  ],
+  [
+   "Kinetic Ring",
+   "動力之戒",
+   5,
+   true,
+   false
+  ],
+  [
+   "Grasping Ring",
+   "抓取之戒",
+   5,
+   true,
+   false
+  ],
+  [
+   "Dusk Ring",
+   "幽暗戒指",
+   5,
+   false,
+   false
+  ],
+  [
+   "Gloam Ring",
+   "黃昏戒指",
+   5,
+   false,
+   false
+  ],
+  [
+   "Penumbra Ring",
+   "半影戒指",
+   5,
+   false,
+   false
+  ],
+  [
+   "Tenebrous Ring",
+   "黑暗戒指",
+   5,
+   false,
+   false
+  ],
+  [
+   "Breach Ring",
+   "裂痕戒指",
+   5,
+   true,
+   false
+  ],
+  [
+   "Refined Breach Ring",
+   "精製裂痕戒指",
+   5,
+   true,
+   false
+  ],
+  [
+   "Crimson Amulet",
+   "赤紅項鍊",
+   6,
+   false,
+   false
+  ],
+  [
+   "Azure Amulet",
+   "蒼藍項鍊",
+   6,
+   false,
+   false
+  ],
+  [
+   "Amber Amulet",
+   "琥珀護身符",
+   6,
+   false,
+   false
+  ],
+  [
+   "Jade Amulet",
+   "翠玉護身符",
+   6,
+   false,
+   false
+  ],
+  [
+   "Lapis Amulet",
+   "海玉護身符",
+   6,
+   false,
+   false
+  ],
+  [
+   "Lunar Amulet",
+   "月神項鍊",
+   6,
+   false,
+   false
+  ],
+  [
+   "Bloodstone Amulet",
+   "血石項鍊",
+   6,
+   true,
+   false
+  ],
+  [
+   "Stellar Amulet",
+   "恆星項鍊",
+   6,
+   true,
+   false
+  ],
+  [
+   "Solar Amulet",
+   "日耀項鍊",
+   6,
+   true,
+   false
+  ],
+  [
+   "Gold Amulet",
+   "帝金護身符",
+   6,
+   false,
+   false
+  ],
+  [
+   "Pearlescent Amulet",
+   "珠光項鍊",
+   6,
+   true,
+   false
+  ],
+  [
+   "Lament Amulet",
+   "悼亡護身符",
+   6,
+   false,
+   false
+  ],
+  [
+   "Portent Amulet",
+   "惡兆護身符",
+   6,
+   false,
+   false
+  ],
+  [
+   "Absent Amulet",
+   "虛無護身符",
+   6,
+   false,
+   false
+  ],
+  [
+   "Corona Amulet",
+   "日冕護身符",
+   6,
+   true,
+   false
+  ],
+  [
+   "Enriched Crimson Amulet",
+   "濃郁赤紅護身符",
+   6,
+   false,
+   false
+  ],
+  [
+   "Enriched Bloodstone Amulet",
+   "濃郁血石護身符",
+   6,
+   true,
+   false
+  ],
+  [
+   "Dusk Amulet",
+   "幽暗項鍊",
+   6,
+   false,
+   false
+  ],
+  [
+   "Gloam Amulet",
+   "黃昏項鍊",
+   6,
+   false,
+   false
+  ],
+  [
+   "Penumbra Amulet",
+   "半影項鍊",
+   6,
+   false,
+   false
+  ],
+  [
+   "Tenebrous Amulet",
+   "黑暗項鍊",
+   6,
+   false,
+   false
+  ],
+  [
+   "Twisted Amulet",
+   "扭曲項鍊",
+   6,
+   false,
+   false
+  ],
+  [
+   "Distorted Amulet",
+   "歪曲護身符",
+   6,
+   false,
+   false
+  ],
+  [
+   "Rawhide Belt",
+   "生皮腰帶",
+   7,
+   true,
+   false
+  ],
+  [
+   "Linen Belt",
+   "麻布腰帶",
+   7,
+   false,
+   false
+  ],
+  [
+   "Wide Belt",
+   "寬大腰帶",
+   7,
+   false,
+   false
+  ],
+  [
+   "Long Belt",
+   "長腰帶",
+   7,
+   false,
+   false
+  ],
+  [
+   "Ornate Belt",
+   "華麗腰帶",
+   7,
+   false,
+   false
+  ],
+  [
+   "Mail Belt",
+   "鎖甲腰帶",
+   7,
+   false,
+   false
+  ],
+  [
+   "Double Belt",
+   "雙層腰帶",
+   7,
+   false,
+   false
+  ],
+  [
+   "Heavy Belt",
+   "重革腰帶",
+   7,
+   true,
+   false
+  ],
+  [
+   "Utility Belt",
+   "實用腰帶",
+   7,
+   true,
+   false
+  ],
+  [
+   "Fine Belt",
+   "精良腰帶",
+   7,
+   true,
+   false
+  ],
+  [
+   "Stalking Belt",
+   "獵跡腰帶",
+   7,
+   true,
+   false
+  ],
+  [
+   "Sinew Belt",
+   "韌筋腰帶",
+   7,
+   false,
+   false
+  ],
+  [
+   "Forking Belt",
+   "歧路腰帶",
+   7,
+   false,
+   false
+  ]
+ ],
+ "parts": [
+  "匕首",
+  "胸甲",
+  "頭盔",
+  "手套",
+  "鞋子",
+  "戒指",
+  "項鍊",
+  "腰帶"
+ ],
+ "limit": [
+  55,
+  65,
+  60,
+  41,
+  65,
+  54,
+  54,
+  65
+ ],
+ "cats": [
+  "Daggers",
+  "Body_Armours",
+  "Helmets",
+  "Gloves",
+  "Boots",
+  "Rings",
+  "Amulets",
+  "Belts"
+ ],
+ "exceptions": [
+  [
+   "Pearl Ring",
+   "珍珠戒指"
+  ],
+  [
+   "Oneiric Ring",
+   "夢境之戒"
+  ],
+  [
+   "Plate Belt",
+   "板甲腰帶"
+  ],
+  [
+   "Loaded Belt",
+   "負載重腰"
+  ],
+  [
+   "Invoking Belt",
+   "祈喚腰帶"
+  ]
+ ]
+}
