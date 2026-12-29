@@ -110,7 +110,6 @@ select {
   font-size: 16px;
 }
 #stats,
-.pair,
 .row {
   display: flex;
   gap: 10px;
@@ -294,10 +293,6 @@ td:last-child {
   flex: 1;
   min-width: 120px;
 }
-.pair > * {
-  flex: 1;
-  min-width: 0;
-}
 textarea {
   height: 196px;
   resize: vertical;
@@ -399,9 +394,6 @@ progress {
   .hero {
     padding: 20px;
   }
-  .pair {
-    display: block;
-  }
   th,
   td {
     padding: 9px;
@@ -412,15 +404,6 @@ progress {
   textarea {
     height: 125px;
   }
-}
-#result td:last-child {
-  min-width: 5em;
-}
-#result td {
-  min-width: 4em;
-}
-#result td:first-child {
-  min-width: 7em;
 }
 .common {
   display: flex;
@@ -442,16 +425,6 @@ progress {
 #stats[hidden] {
   display: none;
 }
-#result td {
-  font-variant-numeric: tabular-nums;
-}
-#result .gain {
-  color: #11675c;
-  font-weight: 700;
-}
-#result .loss {
-  color: #993a30;
-}
 @media (max-width: 850px) {
   .common {
     align-items: center;
@@ -460,9 +433,6 @@ progress {
   }
   .common small {
     width: auto;
-  }
-  .pair textarea {
-    height: 105px;
   }
 }
 button[aria-pressed="true"] {

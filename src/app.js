@@ -1,12 +1,12 @@
-import { goals } from "./goals.js?v=5";
-import { focusBlocks, spiritPlan } from "./progress.mjs?v=5";
-import { lookup, compare, esc } from "./tools.js?v=5";
+import { goals } from "./goals.js?v=6";
+import { focusBlocks, spiritPlan } from "./progress.mjs?v=6";
+import { lookup, esc } from "./tools.js?v=6";
 const $ = (s) => document.querySelector(s);
 const view = $("#view"),
   select = $("#role"),
   search = $("#find");
 const read = async (id) => {
-  const r = await fetch("./data/" + id + ".json?v=5");
+  const r = await fetch("./data/" + id + ".json?v=6");
   if (!r.ok) throw Error(id);
   return r.json();
 };
@@ -62,7 +62,7 @@ async function app() {
     "排查",
     "輿圖",
     "底材查詢",
-    "武器比較",
+    "常用工具",
     "篩選器",
   ];
   function pages(i) {
@@ -72,7 +72,26 @@ async function app() {
       ...guides[i],
       養成目標: [],
       輿圖: atlas,
-      武器比較: [],
+      常用工具: [
+        { h: "PoB 2｜換裝與傷害試算" },
+        {
+          p: "先在 PoB 2 建立目前的裝備、天賦與技能，再固定主技能和敵人設定，每次只換一個部位。雙持時分別測試替換主手和副手。各階段編碼可在「養成目標」保存。",
+        },
+        {
+          link: [
+            "下載 PoB 2（GitHub）",
+            "https://github.com/PathOfBuildingCommunity/PathOfBuilding-PoE2/releases",
+          ],
+        },
+        { h: "PoE2DB｜底材與詞綴" },
+        { p: "依部位與底材需求選擇詞綴頁，再核對物品等級與製作來源。" },
+        { link: ["流亡 2 編年史", "https://poe2db.tw/tw/"] },
+        { link: ["查詢裝備詞綴", "https://poe2db.tw/tw/Modifiers"] },
+        { h: "交易所｜官方市集" },
+        { p: "依伺服器進入市集，確認聯盟後再查價。" },
+        { link: ["台服市集", "https://pathofexile.tw/trade2"] },
+        { link: ["國際服市集", "https://www.pathofexile.com/trade2/"] },
+      ],
       ...(i === "shadow" ? { 底材查詢: [] } : {}),
       ...(i === "mage"
         ? {}
@@ -101,7 +120,7 @@ async function app() {
         "</option>",
     )
     .join("");
-  const shared = ["輿圖", "武器比較"];
+  const shared = ["輿圖", "常用工具"];
   select.onchange = () =>
     go(select.value, shared.includes(tab) ? tab : "職業特性");
   const ranges = [
@@ -145,7 +164,7 @@ async function app() {
         state.stats[id] = stats;
         persist();
         full = false;
-        if (!search.value && !["武器比較", "底材查詢"].includes(t)) {
+        if (!search.value && !["常用工具", "底材查詢"].includes(t)) {
           draw();
           if (view.getBoundingClientRect().top < 0) window.scrollTo(0, 0);
         }
@@ -195,8 +214,8 @@ async function app() {
         '<div class="eyebrow">' +
         (t === "輿圖"
           ? "共用資料　/　1.0.1"
-          : t === "武器比較"
-            ? "共用工具　/　攻擊武器"
+          : t === "常用工具"
+            ? "共用工具　/　外部資源"
             : c.name + "　/　" + c.build + "　·　Lv. " + level) +
         "</div>";
       if (t === "職業特性") {
@@ -250,7 +269,7 @@ async function app() {
                 "裝備",
                 "天賦",
                 "技能",
-                "武器比較",
+                "常用工具",
                 "底材查詢",
                 "輿圖",
               ].includes(x),
@@ -266,7 +285,7 @@ async function app() {
       if (t === "養成目標")
         return goals(el, id, plans[id], book, level, state, persist, stage[1]);
       if (t === "底材查詢") return lookup(el, bases, query);
-      if (t === "武器比較") return compare(el);
+
       const track = t === "輿圖" ? "atlas" : id + t;
       const focused = focusBlocks(book, id, t, stats, c, state.done);
       const blocks = focused && !full ? focused : book[t];
@@ -502,7 +521,7 @@ async function app() {
       );
     for (const i of [id, ...ids.filter((x) => x !== id)])
       for (const [t, blocks] of Object.entries(pages(i))) {
-        if (i !== id && t === "輿圖") continue;
+        if (i !== id && shared.includes(t)) continue;
         blocks.forEach((b, k) => {
           const s =
             b.table
@@ -569,7 +588,14 @@ async function app() {
     }
     e.target.value = "";
   };
-  go(id, location.hash === "#goals" ? "養成目標" : tab);
+  go(
+    id,
+    location.hash === "#tools"
+      ? "常用工具"
+      : location.hash === "#goals"
+        ? "養成目標"
+        : tab,
+  );
 }
 app().catch((err) => {
   view.textContent = "讀取攻略失敗。請從網站或本機 HTTP 伺服器開啟。";

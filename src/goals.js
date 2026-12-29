@@ -1,5 +1,5 @@
-import { validBuild } from "./pob.mjs?v=5";
-import { esc } from "./tools.js?v=5";
+import { validBuild } from "./pob.mjs?v=6";
+import { esc } from "./tools.js?v=6";
 
 const phases = [
   [
@@ -96,8 +96,8 @@ export function goals(el, id, data, book, level, state, save, tip) {
  )}
  <h2 id="bgoal2">製作前先決定何時停手</h2>
  <div class="grid">${phases.map(([h, p]) => '<section class="panel"><h3>' + h + "</h3>" + p + "</section>").join("")}</div>
- <p>${id === "shadow" ? '雙匕首先試換較弱的一把，連元素點傷一起比較。若只多了物傷、夜刃清怪卻變慢，就先保留舊裝。 <button data-tab="武器比較">比較主副手</button>' : "長杖先比主力法術等級與施法速度，武器攻擊秒傷無法反映冰牆效果。"}</p>
- <a class="link" href="https://poe2db.tw/tw/Modifiers" target="_blank" rel="noopener">全部詞綴 ↗</a>
+ <p>${id === "shadow" ? "雙匕首先試換較弱的一把，連元素點傷一起比較。若只多了物傷、夜刃清怪卻變慢，就先保留舊裝。" : "長杖先比主力法術等級與施法速度，武器攻擊秒傷無法反映冰牆效果。"}</p>
+ <button class="chip" data-tab="常用工具">常用工具 · PoB 2</button> <a class="link" href="https://poe2db.tw/tw/Modifiers" target="_blank" rel="noopener">全部詞綴 ↗</a>
  <a class="link" href="https://poe2db.tw/tw/Corrupted" target="_blank" rel="noopener">已汙染物品 ↗</a>
  <h2 id="bgoal3">PoB 2 編碼</h2>
  <section class="panel"><p>${id === "shadow" ? "Scorpius 的章節與終局配置。請依實際章節選擇。" : "Fubgun 的練等配置供參考，與本站冰牆路線有差異。"} 開啟作者攻略，確認階段，找到 Path of Building Code 並按 Copy Code。可直接匯入 PoB 2，或貼到下方留存。</p>

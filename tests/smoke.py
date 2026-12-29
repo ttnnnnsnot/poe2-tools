@@ -90,12 +90,17 @@ with sync_playwright() as pw:
   p.wait_for_selector('.hero')
   go('天賦');assert p.locator('input[type=checkbox]').first.is_checked()
   go('養成目標');assert p.input_value('#pob')==code and p.inner_text('#gearCount')=='1 / 10'
-  go('武器比較');p.click('#example')
-  assert '47.29' in p.inner_text('#result') and '27.12' in p.inner_text('#result')
-  assert '優先換主手' in p.inner_text('#result')
-  p.click('#swap');assert '優先換副手' in p.inner_text('#result')
-  go('輿圖');go('武器比較');assert '優先換副手' in p.inner_text('#result')
-  p.click('#clearNew');assert '替換差額' not in p.inner_text('#result')
+  go('常用工具')
+  assert p.locator('#view a').count()==5
+  assert '台服市集' in p.inner_text('#view')
+  assert p.locator('#stats').is_hidden()
+  p.select_option('#role','mage')
+  assert 'PoB 2' in p.inner_text('#view') and p.inner_text('h1')=='常用工具'
+  p.select_option('#role','shadow')
+  p.fill('#find','台服市集')
+  assert p.locator('.hit').count()==1
+  p.locator('.hit').click()
+  assert p.inner_text('h1')=='常用工具'
   p.fill('#find','幻影曲刃');p.locator('.hit').first.click();p.fill('#il','82')
   assert '金框' in p.inner_text('#rows') and '紫底' in p.inner_text('#rows')
   p.fill('#find','冰牆');p.locator('.hit[data-who=mage]').first.click();assert p.input_value('#role')=='mage'
