@@ -465,4 +465,28 @@ progress {
     height: 105px;
   }
 }
-button[aria-pressed="true"]{background:#155d54;color:white}
+button[aria-pressed="true"] {
+  background: #155d54;
+  color: white;
+}
+#variant {
+  width: auto;
+}
+#pob {
+  margin: 10px 0;
+  font: 14px/1.5 monospace;
+  resize: vertical;
+}
+#info td a {
+  white-space: nowrap;
+  color: #126255;
+}
+#info td label {
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  min-width: 7em;
+}
+#info td label input {
+  flex-shrink: 0;
+}

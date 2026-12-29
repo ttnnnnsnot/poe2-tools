@@ -1,11 +1,12 @@
-import { focusBlocks, spiritPlan } from "./progress.mjs?v=4";
-import { lookup, compare, esc } from "./tools.js?v=4";
+import { goals } from "./goals.js?v=5";
+import { focusBlocks, spiritPlan } from "./progress.mjs?v=5";
+import { lookup, compare, esc } from "./tools.js?v=5";
 const $ = (s) => document.querySelector(s);
 const view = $("#view"),
   select = $("#role"),
   search = $("#find");
 const read = async (id) => {
-  const r = await fetch("./data/" + id + ".json?v=4");
+  const r = await fetch("./data/" + id + ".json?v=5");
   if (!r.ok) throw Error(id);
   return r.json();
 };
@@ -30,13 +31,14 @@ try {
 const persist = () => {
   try {
     localStorage.setItem(key, JSON.stringify(state));
+    return true;
   } catch {
     $("footer").textContent = "無法寫入瀏覽器，請匯出備份。";
   }
 };
 async function app() {
-  const [catalog, bases, atlas] = await Promise.all(
-    ["classes", "bases", "atlas"].map(read),
+  const [catalog, bases, atlas, plans] = await Promise.all(
+    ["classes", "bases", "atlas", "goals"].map(read),
   );
   const ids = Object.keys(catalog);
   const guides = Object.fromEntries(
@@ -46,6 +48,7 @@ async function app() {
     tab = "職業特性";
   const order = [
     "職業特性",
+    "養成目標",
     "練等",
     "裝備",
     "天賦",
@@ -67,6 +70,7 @@ async function app() {
     return {
       職業特性: [{ p: c.desc }, ...c.facts.map(([sub, p]) => ({ sub, p }))],
       ...guides[i],
+      養成目標: [],
       輿圖: atlas,
       武器比較: [],
       ...(i === "shadow" ? { 底材查詢: [] } : {}),
@@ -241,6 +245,7 @@ async function app() {
           tabs
             .filter((x) =>
               [
+                "養成目標",
                 "練等",
                 "裝備",
                 "天賦",
@@ -258,6 +263,8 @@ async function app() {
       view.innerHTML =
         label + "<h1>" + t + '</h1><section id="info"></section>';
       const el = $("#info");
+      if (t === "養成目標")
+        return goals(el, id, plans[id], book, level, state, persist, stage[1]);
       if (t === "底材查詢") return lookup(el, bases, query);
       if (t === "武器比較") return compare(el);
       const track = t === "輿圖" ? "atlas" : id + t;
@@ -290,6 +297,9 @@ async function app() {
           : "";
       el.innerHTML =
         mode +
+        (["裝備", "技能", "天賦"].includes(t)
+          ? '<button class="chip" data-tab="養成目標">養成目標 · 製作與 PoB</button>'
+          : "") +
         hint +
         '<div class="row">' +
         blocks
@@ -466,6 +476,19 @@ async function app() {
     if (!q) return go(id, tab);
     const hits = [];
     if (
+      [
+        "養成目標",
+        "製作",
+        "pob",
+        "詞綴庫",
+        ...plans[id].gear.flat(),
+        ...plans[id].skills.flat(),
+      ].some((x) => typeof x === "string" && x.toLowerCase().includes(q))
+    )
+      hits.push(
+        '<button class="hit" data-tab="養成目標">養成目標 · 技能、裝備、製作與 PoB</button>',
+      );
+    if (
       bases.rows.some(([en, tw]) =>
         [en, tw].some((v) => v.toLowerCase().includes(q)),
       )
@@ -546,7 +569,7 @@ async function app() {
     }
     e.target.value = "";
   };
-  go(id, tab);
+  go(id, location.hash === "#goals" ? "養成目標" : tab);
 }
 app().catch((err) => {
   view.textContent = "讀取攻略失敗。請從網站或本機 HTTP 伺服器開啟。";

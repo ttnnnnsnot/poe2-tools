@@ -1,0 +1,99 @@
+{
+  "shadow": {
+    "gear": [
+      [
+        "主手匕首",
+        "附加物理、增加物理",
+        "近戰技能等級、攻速。前期也比較元素點傷",
+        "Daggers"
+      ],
+      [
+        "副手匕首",
+        "先提升較弱那把的總傷",
+        "補物傷和攻速，換手後用相同技能試打",
+        "Daggers"
+      ],
+      ["鞋子", "移動速度", "生命、缺少的抗性", "Boots"],
+      ["胸甲", "生命、閃避", "有光譜守護再追高閃避", "Body_Armours"],
+      ["頭盔", "生命、抗性", "有欺詐面具再追高能量護盾", "Helmets"],
+      ["手套", "攻擊附加物理、攻速", "補生命或抗性", "Gloves"],
+      ["腰帶", "生命、缺少的抗性", "檢查護符欄位與屬性需求", "Belts"],
+      ["戒指一", "先補最低的抗性", "攻擊附加物理或元素點傷", "Rings"],
+      ["戒指二", "補另一項缺抗或屬性", "換下後核對兩手需求與命中", "Rings"],
+      ["項鍊", "敏捷、智慧、生命", "近戰技能等級或缺少的精魂", "Amulets"]
+    ],
+    "skills": [
+      [1, "起步", "進城後備好毒蛇打擊和虛空匕首"],
+      [6, "夜刃", "暗影斗篷移到外側，再用夜刃切入"],
+      [10, "裂碎刺刃", "取得精魂獎勵，確認可啟用"],
+      [14, "潛影突襲", "先用虛空匕首施加穿刺，再突襲抽取"],
+      [26, "幽冥血契", "有 60 精魂與 8 階精魂寶石再換"],
+      [52, "日蝕與夢魘", "備妥敏智各 51 和兩顆 13 階技能寶石"],
+      [52, "穿刺循環", "夢魘串穿刺，穩定後才移除虛空匕首"],
+      [65, "單王測試", "確認沒有小怪也能回復並維持循環"]
+    ],
+    "sources": [
+      [
+        "第一章",
+        "https://mobalytics.gg/poe-2/builds/scorpius-shadow-league-starter"
+      ],
+      [
+        "第二章",
+        "https://mobalytics.gg/poe-2/builds/scorpius-shadow-league-starter?ws-ngf5-f7d82102-7e77-4a44-ad24-33b67e8ae7bf=activeVariantId%2C1"
+      ],
+      [
+        "第三章",
+        "https://mobalytics.gg/poe-2/builds/scorpius-shadow-league-starter?ws-ngf5-f7d82102-7e77-4a44-ad24-33b67e8ae7bf=activeVariantId%2Ce84e81dc-eaa2-49e3-9640-24d0bf7c9ef9"
+      ],
+      [
+        "第四章",
+        "https://mobalytics.gg/poe-2/builds/scorpius-shadow-league-starter?ws-ngf5-f7d82102-7e77-4a44-ad24-33b67e8ae7bf=activeVariantId%2C6d9edf21-3bfd-42cf-8c17-2d47a488d0c2"
+      ],
+      [
+        "第五、六章",
+        "https://mobalytics.gg/poe-2/builds/scorpius-shadow-league-starter?ws-ngf5-f7d82102-7e77-4a44-ad24-33b67e8ae7bf=activeVariantId%2C454d8d61-adbe-492d-ad53-35f7b063b1cc"
+      ],
+      [
+        "初入終局",
+        "https://mobalytics.gg/poe-2/builds/scorpius-shadow-league-starter?ws-ngf5-f7d82102-7e77-4a44-ad24-33b67e8ae7bf=activeVariantId%2Ca8945500-fe36-42ec-a7e4-a6c45f2a7e42"
+      ],
+      [
+        "後期",
+        "https://mobalytics.gg/poe-2/builds/scorpius-shadow-league-starter?ws-ngf5-f7d82102-7e77-4a44-ad24-33b67e8ae7bf=activeVariantId%2C2ebda2d0-7aa8-4fd2-a0ea-5de23e64cbcc"
+      ]
+    ]
+  },
+  "mage": {
+    "gear": [
+      [
+        "長杖",
+        "全法術等級，前期可用高法傷",
+        "冰牆成形後比較冰冷法術等級與施法速度",
+        "Staves"
+      ],
+      ["鞋子", "移動速度", "生命、缺少的抗性", "Boots"],
+      ["胸甲", "生命、能量護盾", "補抗性，再提高能量護盾", "Body_Armours"],
+      ["頭盔", "生命、抗性", "能量護盾、智慧", "Helmets"],
+      ["手套", "生命、抗性", "能量護盾", "Gloves"],
+      ["腰帶", "生命、缺少的抗性", "檢查護符欄位與屬性需求", "Belts"],
+      ["戒指一", "先補最低的抗性", "生命、魔力回復", "Rings"],
+      ["戒指二", "補另一項缺抗或屬性", "補智慧與生命", "Rings"],
+      ["項鍊", "法術等級、智慧", "生命、抗性或精魂", "Amulets"]
+    ],
+    "skills": [
+      [1, "起步", "準備冰霜新星、寒霜爆與火山"],
+      [6, "清群怪", "測試瘟疫接靈魂吸取，新星夠快可跳過"],
+      [14, "迸裂", "冰霜新星凍結後接迸裂"],
+      [14, "餘燼齊射", "放風暴漩渦後試打頭目"],
+      [22, "冰凍印記", "確認敏智各 24，不足可暫緩"],
+      [31, "冰牆", "第 9 階寶石、57 智慧，確認能放牆"],
+      [31, "碎牆", "從側面放冰牆，再用新星擊碎"]
+    ],
+    "sources": [
+      [
+        "Fubgun 練等參考",
+        "https://mobalytics.gg/poe-2/profile/fubgun/builds/fubgun-ice-nova-sorcerer"
+      ]
+    ]
+  }
+}

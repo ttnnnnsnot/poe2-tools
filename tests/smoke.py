@@ -26,7 +26,7 @@ with sync_playwright() as pw:
     body=p.inner_text('#view')
     assert body.strip()
     title=x.get_attribute('data-tab')
-    expected={'shadow':{'職業特性':'月之匕首','練等':'第二章過渡','技能':'集中範圍','精魂':'未滿 30 精魂','實戰':'虛空匕首','昇華':'點亮「第一滴血」','天賦':'19 點升級點','章節大點':'下一個大點','裝備':'武器｜月之匕首','終局':'先用共用天賦','武器組':'先用共用天賦','排查':'20 級 · 優先檢查','篩選器':'暗影 V5','底材查詢':'458'},'mage':{'職業特性':'迸裂','技能':'14～21','實戰':'餘燼齊射','裝備':'高法傷','天賦':'原始力量','昇華':'拆射灌注'}}
+    expected={'shadow':{'養成目標':'副手匕首','職業特性':'月之匕首','練等':'第二章過渡','技能':'集中範圍','精魂':'未滿 30 精魂','實戰':'虛空匕首','昇華':'點亮「第一滴血」','天賦':'19 點升級點','章節大點':'下一個大點','裝備':'武器｜月之匕首','終局':'先用共用天賦','武器組':'先用共用天賦','排查':'20 級 · 優先檢查','篩選器':'暗影 V5','底材查詢':'458'},'mage':{'養成目標':'長杖','職業特性':'迸裂','技能':'14～21','實戰':'餘燼齊射','裝備':'高法傷','天賦':'原始力量','昇華':'拆射灌注'}}
     assert expected[role][title] in body,(role,title,body[:240])
     assert 'undefined' not in p.inner_text('#view')
     if p.locator('#all').count():
@@ -34,6 +34,23 @@ with sync_playwright() as pw:
      assert 'undefined' not in p.inner_text('#view')
      p.click('#now')
     assert p.evaluate('document.documentElement.scrollWidth<=innerWidth'),(role,x.inner_text())
+  go('養成目標')
+  assert p.input_value('#variant')=='1' and '%2C1' in p.get_attribute('#author','href')
+  assert p.inner_text('#skillCount')=='0 / 4'
+  p.locator('#info input').first.check()
+  p.locator('#info input').nth(5).check()
+  assert p.inner_text('#gearCount')=='1 / 10'
+  p.fill('#pob','bad');p.click('#keep');assert '完整' in p.inner_text('#msg')
+  import base64,zlib
+  code=base64.urlsafe_b64encode(zlib.compress(b'<PathOfBuilding2><Build level="20"/></PathOfBuilding2>')).decode()
+  p.fill('#pob',code);p.click('#keep')
+  p.wait_for_selector('#msg:text-is("已儲存")')
+  p.select_option('#variant','2');assert p.input_value('#pob')==''
+  p.reload();go('養成目標');assert p.input_value('#pob')==code
+  assert p.inner_text('#skillCount')=='1 / 4'
+  p.select_option('#role','mage');go('養成目標')
+  assert p.inner_text('#gearCount')=='0 / 9' and not p.input_value('#pob')
+  p.select_option('#role','shadow')
   go('天賦')
   for j in range(5):p.locator('input[type=checkbox]').nth(j).check()
   assert '21–25 點 · 致盲打擊' in p.inner_text('#view')
@@ -72,6 +89,7 @@ with sync_playwright() as pw:
   p.set_input_files('#upload',str(backup))
   p.wait_for_selector('.hero')
   go('天賦');assert p.locator('input[type=checkbox]').first.is_checked()
+  go('養成目標');assert p.input_value('#pob')==code and p.inner_text('#gearCount')=='1 / 10'
   go('武器比較');p.click('#example')
   assert '47.29' in p.inner_text('#result') and '27.12' in p.inner_text('#result')
   assert '優先換主手' in p.inner_text('#result')
