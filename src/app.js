@@ -1,11 +1,11 @@
-import { focusBlocks, spiritPlan } from "./progress.mjs?v=3";
-import { lookup, compare, esc } from "./tools.js?v=3";
+import { focusBlocks, spiritPlan } from "./progress.mjs?v=4";
+import { lookup, compare, esc } from "./tools.js?v=4";
 const $ = (s) => document.querySelector(s);
 const view = $("#view"),
   select = $("#role"),
   search = $("#find");
 const read = async (id) => {
-  const r = await fetch("./data/" + id + ".json?v=3");
+  const r = await fetch("./data/" + id + ".json?v=4");
   if (!r.ok) throw Error(id);
   return r.json();
 };
@@ -204,7 +204,7 @@ async function app() {
           ? "<p>下一段天賦　" +
             esc(nextTalent[0]) +
             " 點 · " +
-            esc(nextTalent[3].split(" · ")[0]) +
+            esc((nextTalent[3] ?? nextTalent[1]).split(" · ")[0]) +
             '　<button class="chip" data-tab="天賦">查路線</button></p>'
           : "";
 
@@ -261,7 +261,7 @@ async function app() {
       if (t === "底材查詢") return lookup(el, bases, query);
       if (t === "武器比較") return compare(el);
       const track = t === "輿圖" ? "atlas" : id + t;
-      const focused = focusBlocks(book, id, t, stats, c);
+      const focused = focusBlocks(book, id, t, stats, c, state.done);
       const blocks = focused && !full ? focused : book[t];
       const mode = focused
         ? '<div class="row"><button id="now" aria-pressed="' +
@@ -273,20 +273,21 @@ async function app() {
           '">查看全部</button></div>'
         : "";
       const upcoming =
-        t === "天賦" && id === "shadow"
+        t === "天賦"
           ? blocks
               .flatMap((b, k) =>
                 b.track ? b.table.slice(1).map((r) => ({ r, k })) : [],
               )
               .find(({ r }) => !state.done.includes(id + "天賦--" + r[0]))
           : null;
-      const hint = upcoming
-        ? '<div class="note">依勾選進度，下一段是第 ' +
-          esc(upcoming.r[0]) +
-          " 點 · " +
-          esc(upcoming.r[3]) +
-          '　<button id="nextTalent">前往該列</button><br>天賦點數包含任務獎勵，請依實際點數勾選。</div>'
-        : "";
+      const hint =
+        upcoming && full
+          ? '<div class="note">依勾選進度，下一段是第 ' +
+            esc(upcoming.r[0]) +
+            " 點 · " +
+            esc(upcoming.r[3] ?? upcoming.r[1]) +
+            '　<button id="nextTalent">前往該列</button><br>天賦點數包含任務獎勵，請依實際點數勾選。</div>'
+          : "";
       el.innerHTML =
         mode +
         hint +
@@ -397,7 +398,7 @@ async function app() {
           draw();
         };
       }
-      if (upcoming)
+      if (upcoming && full)
         $("#nextTalent").onclick = () => {
           const row = el
             .querySelector("input[type=checkbox]:not(:checked)")
@@ -429,7 +430,7 @@ async function app() {
         state.done = state.done.filter((x) => x !== b.value);
         if (b.checked) state.done.push(b.value);
         persist();
-        if (t === "天賦" && id === "shadow") {
+        if (t === "天賦") {
           const y = window.scrollY;
           draw();
           window.scrollTo(0, y);

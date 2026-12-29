@@ -30,8 +30,156 @@ function weaponLevels(book) {
         ]),
     );
 }
-export function focusBlocks(book, id, tab, [lv, sp, asc], c) {
+export function focusBlocks(book, id, tab, [lv, sp, asc], c, done = []) {
+  if (tab === "昇華") {
+    const [header, ...rows] = tables(book.昇華)[0];
+    const next = rows.find((r) => parseInt(r[0]) > asc);
+    return [
+      { h: c.asc + " · 已取得 " + asc + " 點" },
+      {
+        note: next
+          ? "下一步｜累計 " + next[0] + " 點亮「" + next[1] + "」。" + next[2]
+          : "8 點已齊，核對下方配置。",
+      },
+      ...book.昇華,
+    ];
+  }
+  if (tab === "天賦") {
+    const rows = book.天賦
+      .filter((b) => b.track)
+      .flatMap((b) => b.table.slice(1));
+    const pending = rows.find((r) => !done.includes(id + "天賦--" + r[0]));
+    const title = pending
+      ? { sub: pending[0] + " 點 · " + (pending[3] ?? pending[1]) }
+      : { sub: "已勾完所有路段" };
+    return [
+      title,
+      ...(pending
+        ? [
+            {
+              p:
+                id === "mage"
+                  ? pending[2]
+                  : "從 " + pending[1] + " 出發，沿路點 " + pending[2] + "。",
+            },
+          ]
+        : []),
+      {
+        note:
+          lv +
+          " 級提供 " +
+          (lv - 1) +
+          " 點升級點，另加已領取的任務點。請按實際進度勾選，升級不會自動勾選。",
+      },
+      ...book.天賦,
+    ];
+  }
+  if (id === "shadow") {
+    if (tab === "章節大點") {
+      const [head, ...rows] = tables(book.章節大點)[0];
+      const progress = book.天賦
+        .filter((b) => b.track)
+        .flatMap((b) => b.table.slice(1))
+        .slice(0, 20);
+      const ix = progress.findIndex(
+        (r) => !done.includes("shadow天賦--" + r[0]),
+      );
+      const group =
+        ix < 0 ? 5 : [5, 8, 11, 13, 15, 20].findIndex((n) => n > ix);
+      return [
+        { h: ix < 0 ? "劇情路線已勾完" : "依天賦勾選進度 · " + rows[group][0] },
+        {
+          note:
+            ix < 0
+              ? "請接續終局共用天賦。"
+              : "下一個大點是 " +
+                progress[ix][3] +
+                "。以天賦勾選進度為準，章節不按等級自動完成。",
+        },
+        { table: [head, ...rows.slice(group)] },
+        ...book.章節大點.slice(4),
+      ];
+    }
+    if (tab === "武器組" || tab === "終局") {
+      const complete = book.天賦
+        .filter((b) => b.track)
+        .flatMap((b) => b.table.slice(1))
+        .every((r) => done.includes("shadow天賦--" + r[0]));
+      if (lv < 52 || (tab === "武器組" && !complete))
+        return [
+          { h: lv + " 級 · 先用共用天賦" },
+          {
+            note:
+              lv < 52
+                ? "目前不用分武器組，也不用為了終局配置退點。先照練等與技能分頁走。"
+                : "本路線先用共用 109 點。若已點完但沒勾選，可直接查看全部。",
+          },
+          { sub: "準備轉型時" },
+          {
+            p: "52 級、敏智各 51，兩顆 13 階技能寶石先切日蝕再切夢魘。夢魘串穿刺可以穩定上穿刺，再移除飛刀。",
+          },
+          { p: "需要完整配法時點「查看全部」。預覽不會變更勾選紀錄。" },
+        ];
+      if (tab === "終局" && asc < 8)
+        return [
+          {
+            note:
+              "目前 " +
+              asc +
+              " 點昇華，先保留夢魘。8 點後再檢查強化穿刺硬幣與先祖漸強。",
+          },
+          ...book.終局.slice(0, 7),
+        ];
+    }
+    if (tab === "排查") {
+      const [head, ...rows] = tables(book.排查)[0];
+      const use = rows
+        .filter((r, i) => i !== 0 || lv < 6)
+        .map((r) =>
+          lv < 52
+            ? r.map((s) =>
+                s
+                  .replace("不要拆夢魘的穿刺。", "")
+                  .replace(
+                    "缺夢魘時恢復飛刀。別為了等日蝕停手，也別在王轉階段時開。",
+                    "先在潛行時投飛刀，再接毒蛇打擊或潛影突襲。",
+                  ),
+              )
+            : r,
+        );
+      return [
+        { h: lv + " 級 · 優先檢查" },
+        ...(sp < 30 && lv >= 10 ? [{ note: spiritPlan(lv, sp) }] : []),
+        { table: [head, ...use] },
+        ...book.排查.slice(3),
+      ];
+    }
+  }
+
   if (id === "mage") {
+    if (tab === "裝備")
+      return [
+        {
+          note:
+            lv < 30
+              ? "先看法術技能等級、生命、抗性與跑速。"
+              : "胸甲比較能量護盾前，先確認換裝後的抗性和生命。",
+        },
+        ...book.裝備,
+      ];
+    if (tab === "實戰" && lv < 31) {
+      const r = tables(book.技能)[0]
+        .slice(1)
+        .findLast((row) => parseInt(row[0]) <= lv);
+      return [
+        { h: r[0] + " · 操作順序" },
+        { sub: "清怪" },
+        { p: r[1] },
+        { sub: "頭目" },
+        { p: r[2] },
+        { note: "31 級起再看冰牆打法。" },
+      ];
+    }
     if (tab !== "技能") return null;
     if (lv >= 31)
       return book.技能.slice(
@@ -186,14 +334,16 @@ export function focusBlocks(book, id, tab, [lv, sp, asc], c) {
         title,
         { table: skills },
         ...fight,
-        ...(lv >= 52
+        ...(lv >= 65
           ? book.終局
           : [
               {
                 note:
-                  lv < 14
-                    ? "14 級再試潛影突襲。"
-                    : "潛影突襲打王比毒蛇打擊快，再把毒蛇換下。52 級預留兩顆 13 階技能寶石給日蝕和夢魘。",
+                  lv >= 52
+                    ? "夢魘能穩定上穿刺前，先保留飛刀。"
+                    : lv < 14
+                      ? "14 級再試潛影突襲。"
+                      : "潛影突襲打王比毒蛇打擊快，再把毒蛇換下。52 級預留兩顆 13 階技能寶石給日蝕和夢魘。",
               },
             ]),
       ];

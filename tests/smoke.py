@@ -20,15 +20,26 @@ with sync_playwright() as pw:
   def go(tab):p.locator(f'aside [data-tab="{tab}"]').click()
   for role in ('mage','shadow'):
    p.select_option('#role',role)
+   p.locator('#stats input').first.fill('20')
    for x in p.locator('nav button').all():
     x.click()
-    assert p.locator('#view').inner_text().strip()
+    body=p.inner_text('#view')
+    assert body.strip()
+    title=x.get_attribute('data-tab')
+    expected={'shadow':{'職業特性':'月之匕首','練等':'第二章過渡','技能':'集中範圍','精魂':'未滿 30 精魂','實戰':'虛空匕首','昇華':'點亮「第一滴血」','天賦':'19 點升級點','章節大點':'下一個大點','裝備':'武器｜月之匕首','終局':'先用共用天賦','武器組':'先用共用天賦','排查':'20 級 · 優先檢查','篩選器':'暗影 V5','底材查詢':'458'},'mage':{'職業特性':'迸裂','技能':'14～21','實戰':'餘燼齊射','裝備':'高法傷','天賦':'原始力量','昇華':'拆射灌注'}}
+    assert expected[role][title] in body,(role,title,body[:240])
     assert 'undefined' not in p.inner_text('#view')
     if p.locator('#all').count():
      p.click('#all')
      assert 'undefined' not in p.inner_text('#view')
      p.click('#now')
     assert p.evaluate('document.documentElement.scrollWidth<=innerWidth'),(role,x.inner_text())
+  go('天賦')
+  for j in range(5):p.locator('input[type=checkbox]').nth(j).check()
+  assert '21–25 點 · 致盲打擊' in p.inner_text('#view')
+  go('章節大點');assert '下一個大點是 致盲打擊' in p.inner_text('#view')
+  go('天賦')
+  for j in range(5):p.locator('input[type=checkbox]').nth(j).uncheck()
   go('練等')
   level=p.locator('#stats input').first
   level.fill('20')
