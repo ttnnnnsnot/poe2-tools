@@ -1,10 +1,11 @@
-import { lookup, compare, esc } from "./tools.js?v=2";
+import { focusBlocks, spiritPlan } from "./progress.mjs?v=3";
+import { lookup, compare, esc } from "./tools.js?v=3";
 const $ = (s) => document.querySelector(s);
 const view = $("#view"),
   select = $("#role"),
   search = $("#find");
 const read = async (id) => {
-  const r = await fetch("./data/" + id + ".json?v=2");
+  const r = await fetch("./data/" + id + ".json?v=3");
   if (!r.ok) throw Error(id);
   return r.json();
 };
@@ -131,16 +132,31 @@ async function app() {
           '"></label>',
       )
       .join("");
-    document.querySelectorAll("#stats input").forEach(
-      (e, j) =>
-        (e.onchange = () => {
-          stats[j] = Math.max(+e.min, Math.min(+e.max, Math.floor(+e.value)));
-          e.value = stats[j];
-          state.stats[id] = stats;
-          persist();
-          if (!search.value && !["武器比較", "底材查詢"].includes(t)) draw();
-        }),
-    );
+    document.querySelectorAll("#stats input").forEach((e, j) => {
+      const update = () => {
+        if (!e.value || !e.validity.valid) return;
+        const n = Number(e.value);
+        if (n === stats[j]) return;
+        stats[j] = n;
+        state.stats[id] = stats;
+        persist();
+        full = false;
+        if (!search.value && !["武器比較", "底材查詢"].includes(t)) {
+          draw();
+          if (view.getBoundingClientRect().top < 0) window.scrollTo(0, 0);
+        }
+      };
+      e.oninput = update;
+      e.onchange = () => {
+        e.value = e.value
+          ? Math.max(+e.min, Math.min(+e.max, Math.floor(+e.value)))
+          : stats[j];
+        update();
+      };
+      e.onblur = () => {
+        e.value = stats[j];
+      };
+    });
     const tabs = order.filter((x) => book[x]);
     document
       .querySelectorAll(".common button")
@@ -166,6 +182,7 @@ async function app() {
     $("nav").scrollLeft = shared.includes(t)
       ? 0
       : $("nav .active").offsetLeft - $("nav").offsetLeft - 20;
+    let full = at != null;
     function draw() {
       const [level, sp, asc] = stats;
       const stage = c.steps.filter(([n]) => n <= level).at(-1),
@@ -191,16 +208,7 @@ async function app() {
             '　<button class="chip" data-tab="天賦">查路線</button></p>'
           : "";
 
-        const spirit =
-          level < 10 || sp < 30
-            ? "先取得第一顆 4 階精魂寶石"
-            : level < 26 || sp < 60
-              ? "裂碎刺刃"
-              : sp < 90
-                ? "幽冥血契"
-                : level >= 58 && sp >= 150
-                  ? "幽冥血契＋裂碎刺刃＋Cloak of Darkness"
-                  : "幽冥血契＋裂碎刺刃";
+        const spirit = spiritPlan(level, sp);
         view.innerHTML =
           '<div class="hero">' +
           label +
@@ -253,8 +261,35 @@ async function app() {
       if (t === "底材查詢") return lookup(el, bases, query);
       if (t === "武器比較") return compare(el);
       const track = t === "輿圖" ? "atlas" : id + t;
-      const blocks = book[t];
+      const focused = focusBlocks(book, id, t, stats, c);
+      const blocks = focused && !full ? focused : book[t];
+      const mode = focused
+        ? '<div class="row"><button id="now" aria-pressed="' +
+          !full +
+          '">目前進度 · ' +
+          level +
+          ' 級</button><button id="all" aria-pressed="' +
+          full +
+          '">查看全部</button></div>'
+        : "";
+      const upcoming =
+        t === "天賦" && id === "shadow"
+          ? blocks
+              .flatMap((b, k) =>
+                b.track ? b.table.slice(1).map((r) => ({ r, k })) : [],
+              )
+              .find(({ r }) => !state.done.includes(id + "天賦--" + r[0]))
+          : null;
+      const hint = upcoming
+        ? '<div class="note">依勾選進度，下一段是第 ' +
+          esc(upcoming.r[0]) +
+          " 點 · " +
+          esc(upcoming.r[3]) +
+          '　<button id="nextTalent">前往該列</button><br>天賦點數包含任務獎勵，請依實際點數勾選。</div>'
+        : "";
       el.innerHTML =
+        mode +
+        hint +
         '<div class="row">' +
         blocks
           .map((x, k) =>
@@ -290,7 +325,7 @@ async function app() {
                 '" class="' +
                 (x.note ? "note" : "") +
                 '">' +
-                esc(x[tag] || x.note) +
+                esc(x.h ?? x.sub ?? x.p ?? x.note ?? "") +
                 "</" +
                 tag +
                 ">"
@@ -352,6 +387,24 @@ async function app() {
             );
           })
           .join("");
+      if (focused) {
+        $("#now").onclick = () => {
+          full = false;
+          draw();
+        };
+        $("#all").onclick = () => {
+          full = true;
+          draw();
+        };
+      }
+      if (upcoming)
+        $("#nextTalent").onclick = () => {
+          const row = el
+            .querySelector("input[type=checkbox]:not(:checked)")
+            ?.closest("tr");
+          row?.scrollIntoView({ block: "center" });
+          row?.classList.add("focus");
+        };
       function count() {
         const boxes = [...view.querySelectorAll("[type=checkbox]")];
         if (!boxes.length) return;
@@ -376,7 +429,11 @@ async function app() {
         state.done = state.done.filter((x) => x !== b.value);
         if (b.checked) state.done.push(b.value);
         persist();
-        count();
+        if (t === "天賦" && id === "shadow") {
+          const y = window.scrollY;
+          draw();
+          window.scrollTo(0, y);
+        } else count();
       };
       count();
     }

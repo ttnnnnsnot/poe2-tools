@@ -23,8 +23,24 @@ with sync_playwright() as pw:
    for x in p.locator('nav button').all():
     x.click()
     assert p.locator('#view').inner_text().strip()
+    assert 'undefined' not in p.inner_text('#view')
+    if p.locator('#all').count():
+     p.click('#all')
+     assert 'undefined' not in p.inner_text('#view')
+     p.click('#now')
     assert p.evaluate('document.documentElement.scrollWidth<=innerWidth'),(role,x.inner_text())
-  p.locator('#stats input').first.fill('15');p.keyboard.press('Tab')
+  go('練等')
+  level=p.locator('#stats input').first
+  level.fill('20')
+  body=p.inner_text('#view')
+  for term in ['20 級 · 第二章過渡','月之匕首','26 級','27 級','潛影突襲','未滿 30 精魂','第一滴血']: assert term in body,term
+  assert '1 級海灘' not in body
+  p.click('#all');assert '1 級海灘' in p.inner_text('#view')
+  level.fill('26')
+  p.locator('#stats input').nth(1).fill('60')
+  assert '幽冥血契（60）' in p.inner_text('#view')
+  go('裝備');level.fill('27');assert '武器｜紋刻小刀' in p.inner_text('#view')
+  level.fill('15');p.keyboard.press('Tab')
   go('天賦');assert p.locator('progress').get_attribute('max')=='27'
   p.locator('input[type=checkbox]').first.check()
   go('輿圖');assert p.locator('input[type=checkbox]').count()==75

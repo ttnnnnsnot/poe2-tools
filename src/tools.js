@@ -1,4 +1,4 @@
-import { weapon, changes } from "./weapon.mjs?v=2";
+import { weapon, changes } from "./weapon.mjs?v=3";
 export const esc = (s) =>
   String(s)
     .replaceAll("&", "&amp;")

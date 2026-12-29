@@ -68,3 +68,26 @@ test("主副手獨立計算與單持缺值", () => {
   assert.equal(changes(m, null, n)[1], null);
   assert.deepEqual(changes(m, o, null), [null, null]);
 });
+import { focusBlocks } from "../src/progress.mjs";
+test("每個等級都能渲染目前進度", () => {
+  for (const [id, c] of Object.entries(read("classes"))) {
+    const book = read(id);
+    for (let level = 1; level <= 100; level++)
+      for (const tab of Object.keys(book)) {
+        const blocks =
+          focusBlocks(book, id, tab, [level, 0, 0], c) ?? book[tab];
+        assert.ok(blocks.length);
+        for (const b of blocks) {
+          assert.ok(b.h || b.sub || b.note || b.p || b.link || b.table);
+          if (b.table)
+            assert.ok(
+              b.table
+                .flat()
+                .every(
+                  (v) => typeof v === "string" && !/undefined|NaN/.test(v),
+                ),
+            );
+        }
+      }
+  }
+});

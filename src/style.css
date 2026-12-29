@@ -465,3 +465,4 @@ progress {
     height: 105px;
   }
 }
+button[aria-pressed="true"]{background:#155d54;color:white}
