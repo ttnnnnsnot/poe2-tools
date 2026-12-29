@@ -17,8 +17,8 @@ with sync_playwright() as pw:
   p.on('pageerror',lambda e:errors.append(str(e)))
   p.goto(f'http://127.0.0.1:{server.server_port}/')
   p.wait_for_selector('nav button')
-  def go(tab):p.locator(f'nav [data-tab="{tab}"]').click()
-  for role in ('merc','mage','shadow'):
+  def go(tab):p.locator(f'aside [data-tab="{tab}"]').click()
+  for role in ('mage','shadow'):
    p.select_option('#role',role)
    for x in p.locator('nav button').all():
     x.click()
@@ -28,6 +28,11 @@ with sync_playwright() as pw:
   go('天賦');assert p.locator('progress').get_attribute('max')=='27'
   p.locator('input[type=checkbox]').first.check()
   go('輿圖');assert p.locator('input[type=checkbox]').count()==75
+  assert p.locator('#role option').count()==2
+  p.locator('input[type=checkbox]').first.check()
+  p.select_option('#role','mage')
+  assert p.locator('input[type=checkbox]').first.is_checked()
+  p.select_option('#role','shadow')
   p.reload();go('天賦');assert p.locator('input[type=checkbox]').first.is_checked()
   assert p.locator('#stats input').first.input_value()=='15'
   go('職業特性');assert '弱點' in p.inner_text('#view')
@@ -42,6 +47,10 @@ with sync_playwright() as pw:
   go('天賦');assert p.locator('input[type=checkbox]').first.is_checked()
   go('武器比較');p.click('#example')
   assert '47.29' in p.inner_text('#result') and '27.12' in p.inner_text('#result')
+  assert '優先換主手' in p.inner_text('#result')
+  p.click('#swap');assert '優先換副手' in p.inner_text('#result')
+  go('輿圖');go('武器比較');assert '優先換副手' in p.inner_text('#result')
+  p.click('#clearNew');assert '替換差額' not in p.inner_text('#result')
   p.fill('#find','幻影曲刃');p.locator('.hit').first.click();p.fill('#il','82')
   assert '金框' in p.inner_text('#rows') and '紫底' in p.inner_text('#rows')
   p.fill('#find','冰牆');p.locator('.hit[data-who=mage]').first.click();assert p.input_value('#role')=='mage'

@@ -73,12 +73,9 @@ async function app() {
         ? {}
         : {
             篩選器: [
-              { h: i === "shadow" ? "暗影 V5" : "傭兵 V4" },
+              { h: "暗影 V5" },
               {
-                p:
-                  i === "shadow"
-                    ? "白、藍、黃裝保留雙匕首流派需要的底材。防具排除護甲與混合護甲，陷阱只保留至區域等級 5。法杖隱藏，毛氈便帽保留。"
-                    : "金框十字弓、青框護甲閃避裝、藍框飾品。使用暗影角色時記得切換。",
+                p: "白、藍、黃裝保留雙匕首流派需要的底材。防具排除護甲與混合護甲，陷阱只保留至區域等級 5。法杖隱藏，毛氈便帽保留。",
               },
               {
                 note: "規則對照用。此版本未附 NeverSink 完整檔案，請沿用現有篩選器。",
@@ -99,7 +96,9 @@ async function app() {
         "</option>",
     )
     .join("");
-  select.onchange = () => go(select.value, "職業特性");
+  const shared = ["輿圖", "武器比較"];
+  select.onchange = () =>
+    go(select.value, shared.includes(tab) ? tab : "職業特性");
   const ranges = [
     ["等級", 1, 100],
     ["精魂", 0, 999],
@@ -143,7 +142,14 @@ async function app() {
         }),
     );
     const tabs = order.filter((x) => book[x]);
+    document
+      .querySelectorAll(".common button")
+      .forEach((button) =>
+        button.classList.toggle("active", button.dataset.tab === t),
+      );
+    $("#stats").hidden = shared.includes(t);
     $("nav").innerHTML = tabs
+      .filter((x) => !shared.includes(x))
       .map(
         (x, j) =>
           '<button class="' +
@@ -157,8 +163,9 @@ async function app() {
           "</button>",
       )
       .join("");
-    $("nav").scrollLeft =
-      $("nav .active").offsetLeft - $("nav").offsetLeft - 20;
+    $("nav").scrollLeft = shared.includes(t)
+      ? 0
+      : $("nav .active").offsetLeft - $("nav").offsetLeft - 20;
     function draw() {
       const [level, sp, asc] = stats;
       const stage = c.steps.filter(([n]) => n <= level).at(-1),
@@ -167,7 +174,9 @@ async function app() {
         '<div class="eyebrow">' +
         (t === "輿圖"
           ? "共用資料　/　1.0.1"
-          : c.name + "　/　" + c.build + "　·　Lv. " + level) +
+          : t === "武器比較"
+            ? "共用工具　/　攻擊武器"
+            : c.name + "　/　" + c.build + "　·　Lv. " + level) +
         "</div>";
       if (t === "職業特性") {
         const nextTalent = book["天賦"]

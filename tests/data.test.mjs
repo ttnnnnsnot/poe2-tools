@@ -58,3 +58,13 @@ test("各職業的連結及表格", () => {
     }
   }
 });
+import { changes } from "../src/weapon.mjs";
+test("主副手獨立計算與單持缺值", () => {
+  const m = weapon("物理傷害: 10-20\n每秒攻擊次數: 2");
+  const o = weapon("物理傷害: 2-8\n元素傷害: 10-30\n每秒攻擊次數: 2");
+  const n = weapon("物理傷害: 15-25\n每秒攻擊次數: 2");
+  const [a, b] = changes(m, o, n);
+  assert.deepEqual([a[7], b[7], b[5], a[4]], [10, -10, 30, null]);
+  assert.equal(changes(m, null, n)[1], null);
+  assert.deepEqual(changes(m, o, null), [null, null]);
+});

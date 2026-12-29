@@ -1,4 +1,4 @@
-import { weapon } from "./weapon.mjs";
+import { weapon, changes } from "./weapon.mjs";
 export const esc = (s) =>
   String(s)
     .replaceAll("&", "&amp;")
@@ -10,71 +10,128 @@ const examples = [
   "剝皮刀\n物理傷害: 8 到 21\n暴擊率: 14.00%\n每秒攻擊次數: 1.87",
   "巫婆小刀\n物理傷害: 5 到 11\n元素傷害: 5 到 10, 1 到 17\n暴擊率: 19.72%\n每秒攻擊次數: 1.93",
 ];
+const draft = ["", "", ""];
 export function compare(el) {
+  const labels = ["目前主手", "目前副手", "候選武器"];
   el.innerHTML =
-    '<p>在遊戲中將游標移到武器上按 Ctrl+C，再分別貼到兩欄。內容只在這一頁計算。</p><div class="pair">' +
-    ["A", "B"]
+    '<p>在遊戲中將游標移到武器上按 Ctrl+C，貼入對應欄位。單持只填主手和候選即可。切換分頁會保留內容，重新整理後清除。</p><div class="pair">' +
+    labels
       .map(
         (x) =>
-          "<label>武器 " +
+          "<label>" +
           x +
           '<textarea placeholder="貼上完整武器文字"></textarea></label>',
       )
       .join("") +
-    '</div><button id="example">試算兩把匕首</button> <button id="clear">清空</button><div id="result" aria-live="polite"></div><div class="note">面板秒傷＝各傷害區間的平均值總和 × 攻速。已含武器本身詞綴，不重算。未計暴擊、命中、抗性、技能、穿刺或裝填，不能當作實戰秒傷。</div>';
+    '</div><div class="row"><button id="example">試算兩把匕首</button><button id="swap">主副手互換</button><button id="clearNew">清除候選</button><button id="clear">全部清空</button></div><div id="result" aria-live="polite"></div><div class="note">只比較攻擊武器。每把秒傷＝各傷害區間平均值總和 × 攻速。換手差額＝候選減該手原武器。物理與總傷可能指向不同選擇。雙持技能的擊中方式不同，這裡不把兩手秒傷相加。未計暴擊加成、命中、抗性、技能、穿刺或裝填，也不適用於法術傷害。</div>';
   const fields = [...el.querySelectorAll("textarea")];
+  const names = [
+    "平均物理",
+    "平均元素",
+    "平均混沌",
+    "每秒攻擊",
+    "暴擊率 (%)",
+    "物理秒傷",
+    "元素秒傷",
+    "合計秒傷",
+  ];
+  const fmt = (n) =>
+    n == null ? "—" : (Math.round((n + 1e-9) * 100) / 100).toFixed(2);
+  const delta = (n) =>
+    n == null
+      ? "—"
+      : '<span class="' +
+        (n > 0 ? "gain" : n < 0 ? "loss" : "") +
+        '">' +
+        (n > 0 ? "+" : "") +
+        fmt(n) +
+        "</span>";
   function update() {
     const errors = [];
-    const pair = fields.map((e, i) => {
+    const parsed = draft.map((v, i) => {
+      if (!v.trim()) return null;
       try {
-        return weapon(e.value);
+        return weapon(v);
       } catch (err) {
-        if (e.value.trim()) errors.push("武器 " + "AB"[i] + "　" + err.message);
+        errors.push(labels[i] + "　" + err.message);
+        return null;
       }
     });
-    const names = [
-      "平均物理",
-      "平均元素",
-      "平均混沌",
-      "每秒攻擊",
-      "暴擊率 (%)",
-      "物理秒傷",
-      "元素秒傷",
-      "合計秒傷",
-    ];
-    const fmt = (n) =>
-      n == null ? "—" : (Math.round((n + 1e-9) * 100) / 100).toFixed(2);
+    const diff = changes(...parsed);
+    let message = "貼入候選武器後，可查看替換每一手的差額。";
+    if (parsed[2]) {
+      if (!diff.some(Boolean)) message = "請再貼入目前主手或副手。";
+      else if (diff.every(Boolean)) {
+        const [a, b] = diff.map((d) => d[7]);
+        message =
+          Math.max(a, b) <= 0
+            ? "按武器總秒傷，兩手都不用換。"
+            : Math.abs(a - b) < 1e-8
+              ? "兩手的總秒傷增幅相同。"
+              : "按武器總秒傷，優先換" + (a > b ? "主手" : "副手") + "。";
+        if (
+          (a - b) * (diff[0][5] - diff[1][5]) < 0 ||
+          (a > b ? diff[0] : diff[1])[5] < 0
+        )
+          message += " 若重視穿刺，請優先核對物理秒傷差額。";
+      } else message = "僅比較已填妥的那一手。";
+    }
+    const summary = diff
+      .map((d, i) =>
+        d
+          ? "<tr><td>換" +
+            (i ? "副手" : "主手") +
+            "</td>" +
+            [5, 6, 7, 3, 4]
+              .map((k) => "<td>" + delta(d[k]) + "</td>")
+              .join("") +
+            "</tr>"
+          : "",
+      )
+      .join("");
     $("#result").innerHTML =
-      errors.map((e) => "<p>" + esc(e) + "</p>").join("") +
-      '<div class="scroll"><table><tr><th>項目</th><th>A</th><th>B</th><th>B − A</th></tr>' +
+      errors.map((e) => '<p class="loss">' + esc(e) + "</p>").join("") +
+      "<h3>" +
+      message +
+      "</h3>" +
+      (summary
+        ? '<div class="scroll"><table><tr><th>替換差額</th><th>物理秒傷</th><th>元素秒傷</th><th>總秒傷</th><th>攻速</th><th>暴擊百分點</th></tr>' +
+          summary +
+          "</table></div>"
+        : "") +
+      '<div class="scroll"><table><tr><th>項目</th><th>主手</th><th>副手</th><th>候選</th></tr>' +
       names
-        .map((n, i) => {
-          const [a, b] = pair.map((p) => p?.[i]);
-          return (
+        .map(
+          (n, i) =>
             "<tr><td>" +
             n +
-            "</td><td>" +
-            fmt(a) +
-            "</td><td>" +
-            fmt(b) +
-            "</td><td>" +
-            fmt(a != null && b != null ? b - a : null) +
-            "</td></tr>"
-          );
-        })
+            "</td>" +
+            parsed.map((w) => "<td>" + fmt(w?.[i]) + "</td>").join("") +
+            "</tr>",
+        )
         .join("") +
       "</table></div>";
   }
-  fields.forEach((e) => (e.oninput = update));
-  $("#example").onclick = () => {
-    fields.forEach((e, i) => (e.value = examples[i]));
+  function fill(values) {
+    fields.forEach((f, i) => (f.value = draft[i] = values[i]));
     update();
-  };
-  $("#clear").onclick = () => {
-    fields.forEach((e) => (e.value = ""));
-    update();
-  };
-  update();
+  }
+  fields.forEach(
+    (f, i) =>
+      (f.oninput = () => {
+        draft[i] = f.value;
+        update();
+      }),
+  );
+  $("#example").onclick = () =>
+    fill([
+      ...examples,
+      "示範候選匕首\n物理傷害: 12 到 24\n每秒攻擊次數: 2.00\n暴擊率: 15%",
+    ]);
+  $("#swap").onclick = () => fill([draft[1], draft[0], draft[2]]);
+  $("#clearNew").onclick = () => fill([draft[0], draft[1], ""]);
+  $("#clear").onclick = () => fill(["", "", ""]);
+  fill(draft);
 }
 export function lookup(el, data, query = "") {
   el.innerHTML =

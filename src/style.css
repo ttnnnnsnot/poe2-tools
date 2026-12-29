@@ -422,3 +422,46 @@ progress {
 #result td:first-child {
   min-width: 7em;
 }
+.common {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 16px;
+  border-bottom: 1px solid #cfd8cf;
+  padding-bottom: 14px;
+}
+.common small {
+  width: 100%;
+}
+.common button {
+  flex: 1;
+  white-space: nowrap;
+  padding: 8px 6px;
+  font-size: 14px;
+}
+#stats[hidden] {
+  display: none;
+}
+#result td {
+  font-variant-numeric: tabular-nums;
+}
+#result .gain {
+  color: #11675c;
+  font-weight: 700;
+}
+#result .loss {
+  color: #993a30;
+}
+@media (max-width: 850px) {
+  .common {
+    align-items: center;
+    margin-bottom: 8px;
+    padding-bottom: 8px;
+  }
+  .common small {
+    width: auto;
+  }
+  .pair textarea {
+    height: 105px;
+  }
+}

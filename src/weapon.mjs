@@ -36,3 +36,14 @@ export function weapon(raw) {
     (phys + elem + chaos) * speed,
   ];
 }
+
+// Each outcome is the change to one weapon's displayed stats, not a combined skill DPS.
+export function changes(main, off, candidate) {
+  return [main, off].map((old) =>
+    old && candidate
+      ? candidate.map((v, i) =>
+          v == null || old[i] == null ? null : v - old[i],
+        )
+      : null,
+  );
+}
